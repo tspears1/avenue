@@ -1,31 +1,45 @@
+# Avenue layout primitives
+# Content max-widths (line length, in ch) live in typography.
+# Values keyed by breakpoint apply from that breakpoint up.
+
+# Viewport widths where the layout changes (min-width). px so they behave consistently under zoom.
 breakpoint:
-  xs: 360px
+  xs: 320px
   sm: 576px
   md: 768px
   lg: 1024px
   xl: 1280px
-  xxl: 1536px
+  2xl: 1600px
 
-container:
-  text: 65ch
-  narrow: 60rem
-  standard: 75rem
-  wide: 90rem
-  full: 1
+# Grid values used by both Figma layout grids and the CSS grid.
+grid:
+  columns:
+    xs: 4                  # mobile (xs–sm)
+    md: 8                  # tablet (md)
+    lg: 12                 # desktop (lg and up)
+  gutter: "{size.10}"      # 40px at all breakpoints
+  margin:                  # page edge padding
+    xs: "{size.4}"         # 16px  (xs–sm)
+    md: "{size.6}"         # 24px  (md)
+    lg: "{size.8}"         # 32px  (lg–xl)
+    2xl: "{size.16}"       # 64px  (2xl)
 
-zIndex:
+# Fluid section spacing: grows smoothly from min (small screens) to max (wide screens).
+# CSS outputs clamp(min, fluid, max); Figma receives min and max as separate values.
+layout:
+  space:
+    xs: { min: "{size.6}",  max: "{size.12}" }   # 24px → 48px
+    sm: { min: "{size.8}",  max: "{size.16}" }   # 32px → 64px
+    md: { min: "{size.12}", max: "{size.24}" }   # 48px → 96px
+    lg: { min: "{size.16}", max: "{size.32}" }   # 64px → 128px
+    xl: { min: "{size.24}", max: "{size.48}" }   # 96px → 192px
+
+# Stacking layers for elements that float over the page. Gaps leave room to insert layers later.
+z-index:
   sticky: 4000
   drawer: 5000
   dialog: 6000
   dropdown: 7000
-  alert: 8000
+  toast: 8000
   tooltip: 9000
   max: 9999
-
-layout:
-  space:
-    xs: { min: 1.5rem, max: 3rem }
-    sm: { min: 2rem, max: 4rem }
-    md: { min: 3rem, max: 6rem }
-    lg: { min: 4rem, max: 8rem }
-    xl: { min: 6rem, max: 12rem }
