@@ -1,7 +1,7 @@
 # Avenue typography tokens
 #
 # Primitives  — Raw values, named by what they are.
-# Text Styles — One block per style, holding everything that style needs.
+# Semantic Text Styles — One block per style, holding everything that style needs.
 #               Each value points to a primitive, or to the size scale in dimensions.yaml (step × 4px).
 #
 # Value shapes: { min, max } = fluid (min = mobile 320px, max = desktop 1600px); a single value = fixed.
@@ -74,10 +74,10 @@ text-underline:
   offset: 0.15em
 
 # ─────────────────────────────────────────────
-# Text styles
+# Semantic Text styles
 # ─────────────────────────────────────────────
 # Spacing between blocks: the gap between two elements is the previous element's
-# space-after, if it has one; otherwise the next element's space-before.
+# space-after, if it has one. Otherwise, the next element's space-before.
 # Labels, buttons, inputs and links have no space-before/after: their component owns it.
 
 text-style:

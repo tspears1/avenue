@@ -1,11 +1,11 @@
 # Avenue typography tokens
 # Primitives: font-family, font-weight, font-size (numbered by position), line-height, letter-spacing, line-length.
-# Roles: every text style is fully defined here (family, weight, size, line-height, tracking, case,
+# Semantic: every text style is fully defined here (family, weight, size, line-height, tracking, case,
 # paragraph/list spacing, space before/after), so the build can output CSS and Figma text styles.
-# Role shapes: { min, max } = fluid (min = mobile, max = desktop); a single value = fixed.
+# Value shapes: { min, max } = fluid (min = mobile, max = desktop); a single value = fixed.
 # Spacing roles point to the size scale in dimensions.yaml (step × 4px).
 #
-# Role lookup: a style uses its own role if one exists, otherwise its group's role.
+# Style Lookup: a style uses its own semantic if one exists. Otherwise, its group's semantic.
 # Groups: display-1/2 → display · heading-1–6 → heading · body-* → body · label-* → label
 #         eyebrow-* → eyebrow · button-* → button · blockquote, testimonial → quote
 # Fixed body styles (-fixed) use their fluid style's roles for everything except size.
@@ -16,7 +16,7 @@ font-family:
   source-serif-4:  ["Source Serif 4", Georgia, serif]
   source-code-pro: ["Source Code Pro", ui-monospace, monospace]
 
-  # Roles
+  # Semantic
   display:      "{font-family.hanken-grotesk}"
   heading:      "{font-family.hanken-grotesk}"
   subtitle:     "{font-family.source-serif-4}"
@@ -40,7 +40,7 @@ font-weight:
   bold:       700
   extrabold:  800
 
-  # Roles
+  # Semantic
   display:        "{font-weight.extrabold}"
   subtitle:       "{font-weight.medium}"
   heading-1:      "{font-weight.extrabold}"
@@ -80,7 +80,8 @@ font-size:
   "14":  3.5rem     # 56px
   "15":  4.25rem    # 68px
 
-  # Roles — min = mobile, max = desktop.
+  # Semantic
+  # min = mobile | max = desktop.
   # Display (fluid: mobile → desktop)
   display-1:      { min: "{font-size.13}", max: "{font-size.15}" } # 48px → 68px
   display-2:      { min: "{font-size.11}", max: "{font-size.14}" } # 40px → 56px
@@ -145,7 +146,8 @@ line-height:
   relaxed:  1.5   # body sm/md, code
   loose:    1.6   # body lg
 
-  # Roles (fixed body variants share their fluid role's line-height)
+  # Semantic
+  # fixed body variants share their fluid role's line-height
   display-1:    "{line-height.tight}"
   display-2:    "{line-height.tight}"
   subtitle:     "{line-height.normal}"
@@ -189,7 +191,7 @@ letter-spacing:
   wider:    0.06em    # eyebrow md (uppercase)
   widest:   0.08em    # eyebrow sm (uppercase)
 
-  # Roles
+  # Semantic
   display-1:    "{letter-spacing.tighter}"
   display-2:    "{letter-spacing.tighter}"
   subtitle:     "{letter-spacing.normal}"
@@ -229,7 +231,7 @@ text-underline:
 text-transform:
   eyebrow:      uppercase   # eyebrow md + sm
 
-# Space between paragraphs inside one text block. Roles not listed are 0.
+# Space between paragraphs inside one text block. Spacing not listed is 0.
 paragraph-spacing:
   subtitle:     "{size.4}"                          # 16px
   body-lg:      { min: "{size.4}", max: "{size.6}" }  # 16px → 24px
@@ -245,7 +247,7 @@ list-spacing:
   body-xs:      "{size.1}"   # 4px
 
 # Space between blocks. The gap between two elements is the previous element's
-# space after, if it has one; otherwise the next element's space before.
+# space after if it has one. Otherwise, the next element's space before.
 # Labels, buttons, inputs and links have none: their component owns their spacing.
 space-before:
   display-1:    { min: "{size.16}", max: "{size.24}" }  # 64px → 96px
