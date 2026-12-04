@@ -1,0 +1,288 @@
+# Avenue typography tokens
+#
+# Primitive tokens: raw values, named by what they are.
+#   font-family, font-weight, font-size (numbered by position), line-height, letter-spacing, line-length
+# Semantic tokens: named by job (heading-1, body-lg, label-sm) and pointing to primitives.
+#   CSS name = --ave-{property}-{name}, e.g. font-size.heading-1 → --ave-font-size-heading-1
+# Text style: the set of semantic tokens that share a name (e.g. every *.heading-1 token).
+#
+# Value shapes: { min, max } = fluid (min = mobile, max = desktop); a single value = fixed.
+# Spacing tokens point to the size scale in dimensions.yaml (step × 4px).
+#
+# Lookup: a text style uses its own semantic token if one exists, otherwise its group's.
+# Groups: display-1/2 → display · heading-1–6 → heading · body-* → body · label-* → label
+#         eyebrow-* → eyebrow · button-* → button · blockquote, testimonial → quote
+# Fixed body styles (-fixed) use their fluid style's tokens, except size.
+# Where one of those tokens is fluid, the fixed style uses its max (desktop) value.
+
+font-family:
+  hanken-grotesk:  ["Hanken Grotesk", system-ui, sans-serif]
+  source-sans-3:   ["Source Sans 3", system-ui, sans-serif]
+  source-serif-4:  ["Source Serif 4", Georgia, serif]
+  source-code-pro: ["Source Code Pro", ui-monospace, monospace]
+
+  # Semantic tokens
+  display:      "{font-family.hanken-grotesk}"
+  heading:      "{font-family.hanken-grotesk}"
+  subtitle:     "{font-family.source-serif-4}"
+  body:         "{font-family.source-sans-3}"
+  label:        "{font-family.hanken-grotesk}"
+  eyebrow:      "{font-family.hanken-grotesk}"
+  caption:      "{font-family.hanken-grotesk}"
+  input:        "{font-family.hanken-grotesk}"
+  button:       "{font-family.hanken-grotesk}"
+  link:         "{font-family.source-sans-3}"
+  quote:        "{font-family.source-serif-4}"  # blockquote, testimonial
+  attribution:  "{font-family.hanken-grotesk}"
+  code:         "{font-family.source-code-pro}"
+
+# Named by OpenType weight name.
+# Italic is a separate CSS property. The build combines weight + style for Figma ("Semibold Italic").
+font-weight:
+  regular:    400
+  medium:     500
+  semibold:   600
+  bold:       700
+  extrabold:  800
+
+  # Semantic tokens
+  display:        "{font-weight.extrabold}"
+  subtitle:       "{font-weight.medium}"
+  heading-1:      "{font-weight.extrabold}"
+  heading-2:      "{font-weight.extrabold}"
+  heading-3:      "{font-weight.bold}"
+  heading-4:      "{font-weight.bold}"
+  heading-5:      "{font-weight.bold}"
+  heading-6:      "{font-weight.bold}"
+  body:           "{font-weight.regular}"
+  body-strong:    "{font-weight.semibold}"   # bold text in body is Semibold, not Bold
+  label:          "{font-weight.medium}"
+  label-strong:   "{font-weight.semibold}"
+  eyebrow:        "{font-weight.semibold}"
+  caption:        "{font-weight.regular}"
+  input:          "{font-weight.regular}"
+  button:         "{font-weight.semibold}"
+  link:           "{font-weight.semibold}"
+  quote:          "{font-weight.extrabold}"  # blockquote, testimonial
+  attribution:    "{font-weight.semibold}"
+  code:           "{font-weight.regular}"
+
+font-size:
+  # Primitives — numbered by position in the ramp. Only sizes in use.
+  "1":   0.75rem    # 12px
+  "2":   0.875rem   # 14px
+  "3":   1rem       # 16px
+  "4":   1.125rem   # 18px
+  "5":   1.25rem    # 20px
+  "6":   1.375rem   # 22px
+  "7":   1.5rem     # 24px
+  "8":   1.75rem    # 28px
+  "9":   2rem       # 32px
+  "10":  2.25rem    # 36px
+  "11":  2.5rem     # 40px
+  "12":  2.75rem    # 44px
+  "13":  3rem       # 48px
+  "14":  3.5rem     # 56px
+  "15":  4.25rem    # 68px
+
+  # Semantic tokens
+  # min = mobile | max = desktop.
+  # Display (fluid: mobile → desktop)
+  display-1:      { min: "{font-size.13}", max: "{font-size.15}" } # 48px → 68px
+  display-2:      { min: "{font-size.11}", max: "{font-size.14}" } # 40px → 56px
+
+  # Subtitle
+  subtitle:       { min: "{font-size.4}", max: "{font-size.6}" }   # 18px → 22px
+
+  # Headings
+  heading-1:      { min: "{font-size.10}", max: "{font-size.13}" } # 36px → 48px
+  heading-2:      { min: "{font-size.9}", max: "{font-size.11}" }  # 32px → 40px
+  heading-3:      { min: "{font-size.8}", max: "{font-size.9}" }   # 28px → 32px
+  heading-4:      { min: "{font-size.7}", max: "{font-size.8}" }   # 24px → 28px
+  heading-5:      { min: "{font-size.5}", max: "{font-size.7}" }   # 20px → 24px
+  heading-6:      { min: "{font-size.4}", max: "{font-size.5}" }   # 18px → 20px
+
+  # Body — fluid
+  body-lg:        { min: "{font-size.3}", max: "{font-size.5}" }   # 16px → 20px
+  body-md:        { min: "{font-size.3}", max: "{font-size.4}" }   # 16px → 18px
+  body-sm:        { min: "{font-size.2}", max: "{font-size.3}" }   # 14px → 16px
+  body-xs:        "{font-size.2}"   # 14px
+  # Body — fixed
+  body-lg-fixed:  "{font-size.5}"   # 20px
+  body-md-fixed:  "{font-size.4}"   # 18px
+  body-sm-fixed:  "{font-size.3}"   # 16px
+  body-xs-fixed:  "{font-size.2}"   # 14px
+
+  # Labels (UI) — fixed
+  label-xl:       "{font-size.5}"   # 20px
+  label-lg:       "{font-size.3}"   # 16px
+  label-md:       "{font-size.2}"   # 14px
+  label-sm:       "{font-size.1}"   # 12px
+
+  # Caption — fixed
+  caption:        "{font-size.2}"   # 14px
+
+  # Editorial — fixed
+  blockquote:     "{font-size.12}"  # 44px
+  testimonial:    "{font-size.7}"   # 24px
+  attribution:    "{font-size.5}"   # 20px
+
+  # Code
+  code:           { min: "{font-size.3}", max: "{font-size.4}" }   # 16px → 18px
+
+  # Eyebrows — fixed
+  eyebrow-md:     "{font-size.2}"   # 14px
+  eyebrow-sm:     "{font-size.1}"   # 12px
+
+  # Input — fixed
+  input:          "{font-size.3}"   # 16px (never below 16px: iOS zooms on focus)
+
+  # Buttons — fixed
+  button-lg:      "{font-size.5}"   # 20px
+  button-md:      "{font-size.4}"   # 18px
+  button-sm:      "{font-size.3}"   # 16px
+
+# Ratios. The build snaps to the nearest 4px for Figma at each mode (mobile/desktop).
+line-height:
+  tight:    1.1   # display
+  snug:     1.2   # H1, H2, H5, blockquote, label xl/sm
+  compact:  1.25  # H3, H4, H6, label lg, testimonial
+  normal:   1.4   # subtitle, caption, label md, body xs, attribution
+  relaxed:  1.5   # body sm/md, code
+  loose:    1.6   # body lg
+
+  # Semantic tokens
+  # fixed body styles share their fluid style's line-height
+  display-1:    "{line-height.tight}"
+  display-2:    "{line-height.tight}"
+  subtitle:     "{line-height.normal}"
+  heading-1:    "{line-height.snug}"
+  heading-2:    "{line-height.snug}"
+  heading-3:    "{line-height.compact}"
+  heading-4:    "{line-height.compact}"
+  heading-5:    "{line-height.snug}"
+  heading-6:    "{line-height.compact}"
+  body-lg:      "{line-height.loose}"
+  body-md:      "{line-height.relaxed}"
+  body-sm:      "{line-height.relaxed}"
+  body-xs:      "{line-height.normal}"
+  label-xl:     "{line-height.snug}"
+  label-lg:     "{line-height.compact}"
+  label-md:     "{line-height.normal}"
+  label-sm:     "{line-height.snug}"
+  caption:      "{line-height.normal}"
+  blockquote:   "{line-height.snug}"
+  testimonial:  "{line-height.compact}"
+  attribution:  "{line-height.normal}"
+  code:         "{line-height.relaxed}"
+  eyebrow-md:   "{line-height.normal}"
+  eyebrow-sm:   "{line-height.snug}"
+  input:        "{line-height.relaxed}"
+  button-lg:    "{line-height.snug}"      # 24px — matches the md icon frame
+  button-md:    "{line-height.compact}"   # 24px
+  button-sm:    "{line-height.relaxed}"   # 24px
+
+# Rules:
+# * em, so tracking scales with the text's own size
+# * one value per style works at every breakpoint.
+# * tracking tightens as size grows
+# * body text is never negative
+# * uppercase gets positive tracking.
+letter-spacing:
+  tighter:  -0.02em   # display
+  tight:    -0.01em   # H1–H4, blockquote
+  normal:   0em       # H5, H6, body, labels, subtitle, testimonial, attribution, buttons, links
+  wide:     0.01em    # small text: body xs, label sm
+  wider:    0.06em    # eyebrow md (uppercase)
+  widest:   0.08em    # eyebrow sm (uppercase)
+
+  # Semantic tokens
+  display-1:    "{letter-spacing.tighter}"
+  display-2:    "{letter-spacing.tighter}"
+  subtitle:     "{letter-spacing.normal}"
+  heading-1:    "{letter-spacing.tight}"
+  heading-2:    "{letter-spacing.tight}"
+  heading-3:    "{letter-spacing.tight}"
+  heading-4:    "{letter-spacing.tight}"
+  heading-5:    "{letter-spacing.normal}"
+  heading-6:    "{letter-spacing.normal}"
+  body:         "{letter-spacing.normal}"   # body lg, md, sm (and their fixed versions)
+  body-xs:      "{letter-spacing.wide}"
+  label:        "{letter-spacing.normal}"   # label xl, lg, md
+  label-sm:     "{letter-spacing.wide}"
+  eyebrow-md:   "{letter-spacing.wider}"
+  eyebrow-sm:   "{letter-spacing.widest}"
+  caption:      "{letter-spacing.normal}"
+  input:        "{letter-spacing.normal}"
+  button:       "{letter-spacing.normal}"
+  link:         "{letter-spacing.normal}"
+  blockquote:   "{letter-spacing.tight}"
+  testimonial:  "{letter-spacing.normal}"
+  attribution:  "{letter-spacing.normal}"
+  code:         "{letter-spacing.normal}"
+
+# Measure.
+# * ch scales with font size automatically.
+line-length:
+  xs: 30ch   # captions, narrow sidebars
+  sm: 40ch
+  md: 60ch   # default prose
+  lg: 120ch  # wide desktop only + with increased line-height
+
+text-underline:
+  offset: 0.15em   # links
+
+# Case is a style setting: type in sentence case, the style transforms it.
+text-transform:
+  eyebrow:      uppercase   # eyebrow md + sm
+
+# Space between paragraphs inside one text block. Spacing not listed is 0.
+paragraph-spacing:
+  subtitle:     "{size.4}"                          # 16px
+  body-lg:      { min: "{size.4}", max: "{size.6}" }  # 16px → 24px
+  body-md:      { min: "{size.4}", max: "{size.5}" }  # 16px → 20px
+  body-sm:      { min: "{size.3}", max: "{size.4}" }  # 12px → 16px
+  body-xs:      "{size.3}"                          # 12px
+  blockquote:   "{size.6}"                          # 24px
+  testimonial:  "{size.4}"                          # 16px
+
+# Space between list items. Always less than paragraph spacing.
+list-spacing:
+  body:         "{size.2}"   # 8px — body lg, md, sm
+  body-xs:      "{size.1}"   # 4px
+
+# Space between blocks. The gap between two elements is the previous element's
+# space after if it has one. Otherwise, the next element's space before.
+# Labels, buttons, inputs and links have none: their component owns their spacing.
+space-before:
+  display-1:    { min: "{size.16}", max: "{size.24}" }  # 64px → 96px
+  display-2:    { min: "{size.16}", max: "{size.24}" }  # 64px → 96px
+  subtitle:     { min: "{size.3}",  max: "{size.4}" }   # 12px → 16px
+  heading-1:    { min: "{size.12}", max: "{size.20}" }  # 48px → 80px
+  heading-2:    { min: "{size.12}", max: "{size.16}" }  # 48px → 64px
+  heading-3:    { min: "{size.8}",  max: "{size.12}" }  # 32px → 48px
+  heading-4:    { min: "{size.8}",  max: "{size.10}" }  # 32px → 40px
+  heading-5:    { min: "{size.6}",  max: "{size.8}" }   # 24px → 32px
+  heading-6:    { min: "{size.6}",  max: "{size.8}" }   # 24px → 32px
+  body-lg:      { min: "{size.4}",  max: "{size.6}" }   # 16px → 24px
+  body-md:      { min: "{size.4}",  max: "{size.5}" }   # 16px → 20px
+  body-sm:      { min: "{size.3}",  max: "{size.4}" }   # 12px → 16px
+  body-xs:      "{size.3}"                              # 12px
+  caption:      "{size.2}"                              # 8px — below its media, inside the figure
+  quote:        { min: "{size.8}",  max: "{size.12}" }  # 32px → 48px — blockquote, testimonial
+  attribution:  { min: "{size.3}",  max: "{size.4}" }   # 12px → 16px — inside the quote block
+  code:         { min: "{size.4}",  max: "{size.6}" }   # 16px → 24px
+  # Eyebrows take the space before of the heading they introduce.
+
+space-after:
+  display-1:    { min: "{size.6}",  max: "{size.8}" }   # 24px → 32px
+  display-2:    { min: "{size.4}",  max: "{size.6}" }   # 16px → 24px
+  subtitle:     { min: "{size.6}",  max: "{size.8}" }   # 24px → 32px
+  heading-1:    { min: "{size.4}",  max: "{size.6}" }   # 16px → 24px
+  heading-2:    { min: "{size.3}",  max: "{size.4}" }   # 12px → 16px
+  heading-3:    { min: "{size.3}",  max: "{size.4}" }   # 12px → 16px
+  heading-4:    { min: "{size.2}",  max: "{size.3}" }   # 8px → 12px
+  heading-5:    "{size.2}"                              # 8px
+  heading-6:    "{size.2}"                              # 8px
+  eyebrow:      "{size.2}"                              # 8px — eyebrow md and sm
+  quote:        { min: "{size.8}",  max: "{size.12}" }  # 32px → 48px — moves below the attribution when there is one
