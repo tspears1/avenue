@@ -1,5 +1,5 @@
 rootFontSize: 16px
 fluid:
   strategy: linear
-  minBreakpoint: "{breakpoint.sm}"
-  maxBreakpoint: "{breakpoint.xl}"
+  minBreakpoint: "{breakpoint.xs}"    # 320px
+  maxBreakpoint: "{breakpoint.2xl}"   # 1600px
