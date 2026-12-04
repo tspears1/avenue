@@ -1,14 +1,18 @@
 # Avenue typography tokens
-# Primitives: font-family, font-weight, font-size (numbered by position), line-height, letter-spacing, line-length.
-# Semantic: every text style is fully defined here (family, weight, size, line-height, tracking, case,
-# paragraph/list spacing, space before/after), so the build can output CSS and Figma text styles.
-# Value shapes: { min, max } = fluid (min = mobile, max = desktop); a single value = fixed.
-# Spacing roles point to the size scale in dimensions.yaml (step × 4px).
 #
-# Style Lookup: a style uses its own semantic if one exists. Otherwise, its group's semantic.
+# Primitive tokens: raw values, named by what they are.
+#   font-family, font-weight, font-size (numbered by position), line-height, letter-spacing, line-length
+# Semantic tokens: named by job (heading-1, body-lg, label-sm) and pointing to primitives.
+#   CSS name = --ave-{property}-{name}, e.g. font-size.heading-1 → --ave-font-size-heading-1
+# Text style: the set of semantic tokens that share a name (e.g. every *.heading-1 token).
+#
+# Value shapes: { min, max } = fluid (min = mobile, max = desktop); a single value = fixed.
+# Spacing tokens point to the size scale in dimensions.yaml (step × 4px).
+#
+# Lookup: a text style uses its own semantic token if one exists, otherwise its group's.
 # Groups: display-1/2 → display · heading-1–6 → heading · body-* → body · label-* → label
 #         eyebrow-* → eyebrow · button-* → button · blockquote, testimonial → quote
-# Fixed body styles (-fixed) use their fluid style's roles for everything except size.
+# Fixed body styles (-fixed) use their fluid style's tokens for everything except size.
 
 font-family:
   hanken-grotesk:  ["Hanken Grotesk", system-ui, sans-serif]
@@ -16,7 +20,7 @@ font-family:
   source-serif-4:  ["Source Serif 4", Georgia, serif]
   source-code-pro: ["Source Code Pro", ui-monospace, monospace]
 
-  # Semantic
+  # Semantic tokens
   display:      "{font-family.hanken-grotesk}"
   heading:      "{font-family.hanken-grotesk}"
   subtitle:     "{font-family.source-serif-4}"
@@ -40,7 +44,7 @@ font-weight:
   bold:       700
   extrabold:  800
 
-  # Semantic
+  # Semantic tokens
   display:        "{font-weight.extrabold}"
   subtitle:       "{font-weight.medium}"
   heading-1:      "{font-weight.extrabold}"
@@ -51,8 +55,8 @@ font-weight:
   heading-6:      "{font-weight.bold}"
   body:           "{font-weight.regular}"
   body-strong:    "{font-weight.semibold}"   # bold text in body is Semibold, not Bold
-  label:          "{font-weight.semibold}"
-  label-medium:   "{font-weight.medium}"     # the 500 version of each label
+  label:          "{font-weight.medium}"
+  label-strong:   "{font-weight.semibold}"
   eyebrow:        "{font-weight.semibold}"
   caption:        "{font-weight.regular}"
   input:          "{font-weight.regular}"
@@ -80,7 +84,7 @@ font-size:
   "14":  3.5rem     # 56px
   "15":  4.25rem    # 68px
 
-  # Semantic
+  # Semantic tokens
   # min = mobile | max = desktop.
   # Display (fluid: mobile → desktop)
   display-1:      { min: "{font-size.13}", max: "{font-size.15}" } # 48px → 68px
@@ -146,8 +150,8 @@ line-height:
   relaxed:  1.5   # body sm/md, code
   loose:    1.6   # body lg
 
-  # Semantic
-  # fixed body variants share their fluid role's line-height
+  # Semantic tokens
+  # fixed body styles share their fluid style's line-height
   display-1:    "{line-height.tight}"
   display-2:    "{line-height.tight}"
   subtitle:     "{line-height.normal}"
@@ -179,7 +183,7 @@ line-height:
 
 # Rules:
 # * em, so tracking scales with the text's own size
-# * one value per role works at every breakpoint.
+# * one value per style works at every breakpoint.
 # * tracking tightens as size grows
 # * body text is never negative
 # * uppercase gets positive tracking.
@@ -191,7 +195,7 @@ letter-spacing:
   wider:    0.06em    # eyebrow md (uppercase)
   widest:   0.08em    # eyebrow sm (uppercase)
 
-  # Semantic
+  # Semantic tokens
   display-1:    "{letter-spacing.tighter}"
   display-2:    "{letter-spacing.tighter}"
   subtitle:     "{letter-spacing.normal}"

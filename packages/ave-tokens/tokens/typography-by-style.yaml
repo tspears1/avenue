@@ -244,32 +244,32 @@ text-style:
     list-spacing:           "{size.1}"                                      # 4px
     space-before:           "{size.3}"                                      # 12px
 
-  # Labels (UI). Each also comes in Medium, via font-weight-medium.
+  # Labels (UI). Strong text uses font-weight-strong.
   label-xl:
     font-family:            "{font-family.hanken-grotesk}"
-    font-weight:            "{font-weight.semibold}"
-    font-weight-medium:     "{font-weight.medium}"
+    font-weight:            "{font-weight.medium}"
+    font-weight-strong:     "{font-weight.semibold}"
     font-size:              "{font-size.5}"                                 # 20px
     line-height:            "{line-height.snug}"
     letter-spacing:         "{letter-spacing.normal}"
   label-lg:
     font-family:            "{font-family.hanken-grotesk}"
-    font-weight:            "{font-weight.semibold}"
-    font-weight-medium:     "{font-weight.medium}"
+    font-weight:            "{font-weight.medium}"
+    font-weight-strong:     "{font-weight.semibold}"
     font-size:              "{font-size.3}"                                 # 16px
     line-height:            "{line-height.compact}"
     letter-spacing:         "{letter-spacing.normal}"
   label-md:
     font-family:            "{font-family.hanken-grotesk}"
-    font-weight:            "{font-weight.semibold}"
-    font-weight-medium:     "{font-weight.medium}"
+    font-weight:            "{font-weight.medium}"
+    font-weight-strong:     "{font-weight.semibold}"
     font-size:              "{font-size.2}"                                 # 14px
     line-height:            "{line-height.normal}"
     letter-spacing:         "{letter-spacing.normal}"
   label-sm:
     font-family:            "{font-family.hanken-grotesk}"
-    font-weight:            "{font-weight.semibold}"
-    font-weight-medium:     "{font-weight.medium}"
+    font-weight:            "{font-weight.medium}"
+    font-weight-strong:     "{font-weight.semibold}"
     font-size:              "{font-size.1}"                                 # 12px
     line-height:            "{line-height.snug}"
     letter-spacing:         "{letter-spacing.wide}"
