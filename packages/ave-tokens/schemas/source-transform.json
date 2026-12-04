@@ -15,32 +15,61 @@
     {
       "file": "../tokens/color.yaml",
       "mappings": [
-        { "group": "color", "namespace": "color", "type": "color" }
+        { "group": "base", "namespace": "base", "type": "color" },
+        { "group": "neutral-light", "namespace": "neutral-light", "type": "color" },
+        { "group": "neutral-dark", "namespace": "neutral-dark", "type": "color" },
+        { "group": "scarlet-light", "namespace": "scarlet-light", "type": "color" },
+        { "group": "scarlet-dark", "namespace": "scarlet-dark", "type": "color" },
+        { "group": "cobalt-light", "namespace": "cobalt-light", "type": "color" },
+        { "group": "cobalt-dark", "namespace": "cobalt-dark", "type": "color" },
+        { "group": "status", "namespace": "status", "type": "color" },
+        { "group": "campus-alert", "namespace": "campus-alert", "type": "color" }
       ]
     },
     {
       "file": "../tokens/typography.yaml",
       "mappings": [
+        { "group": "font-family", "namespace": "font-family", "type": "fontFamily" },
+        { "group": "font-weight", "namespace": "font-weight", "type": "fontWeight" },
         {
-          "group": "fontSize",
-          "namespace": "fontSize",
+          "group": "font-size",
+          "namespace": "font-size",
           "type": "dimension",
           "behavior": "fluidDimension"
         },
-        { "group": "fontWeight", "namespace": "fontWeight", "type": "fontWeight" },
-        { "group": "fontFamily", "namespace": "fontFamily", "type": "fontFamily" },
-        { "group": "lineHeight", "namespace": "lineHeight", "type": "number" },
-        { "group": "letterSpacing", "namespace": "letterSpacing", "type": "dimension" }
+        { "group": "line-height", "namespace": "line-height", "type": "number" },
+        { "group": "letter-spacing", "namespace": "letter-spacing", "type": "dimension" },
+        { "group": "line-length", "namespace": "line-length", "type": "dimension" },
+        { "group": "text-underline", "namespace": "text-underline", "type": "dimension" },
+        { "group": "text-transform", "namespace": "text-transform", "type": "string" },
+        {
+          "group": "paragraph-spacing",
+          "namespace": "paragraph-spacing",
+          "type": "dimension",
+          "behavior": "fluidDimension"
+        },
+        { "group": "list-spacing", "namespace": "list-spacing", "type": "dimension" },
+        {
+          "group": "space-before",
+          "namespace": "space-before",
+          "type": "dimension",
+          "behavior": "fluidDimension"
+        },
+        {
+          "group": "space-after",
+          "namespace": "space-after",
+          "type": "dimension",
+          "behavior": "fluidDimension"
+        }
       ]
     },
     {
       "file": "../tokens/dimensions.yaml",
       "mappings": [
-        { "group": "border", "namespace": "border", "type": "dimension" },
-        { "group": "icon", "namespace": "icon", "type": "dimension" },
-        { "group": "control", "namespace": "control", "type": "dimension" },
         { "group": "size", "namespace": "size", "type": "dimension" },
-        { "group": "space", "namespace": "space", "type": "dimension" }
+        { "group": "icon", "namespace": "icon", "type": "dimension" },
+        { "group": "border", "namespace": "border", "type": "dimension" },
+        { "group": "focus", "namespace": "focus", "type": "dimension" }
       ]
     },
     {
@@ -48,29 +77,28 @@
       "mappings": [
         { "group": "breakpoint", "namespace": "breakpoint", "type": "dimension" },
         {
-          "group": "container",
-          "namespace": "container",
+          "group": "grid",
+          "namespace": "grid",
           "type": "dimension",
-          "behavior": {
-            "name": "responsiveDimension",
-            "strategy": "min",
-            "available": "100%"
-          },
           "overrides": [
-            {
-              "path": "full",
-              "type": "number",
-              "behavior": { "name": "percentage", "responsive": false }
-            }
+            { "path": "columns.xs", "type": "number" },
+            { "path": "columns.md", "type": "number" },
+            { "path": "columns.lg", "type": "number" }
           ]
         },
-        { "group": "zIndex", "namespace": "zIndex", "type": "number" },
         {
           "group": "layout",
           "namespace": "layout",
           "type": "dimension",
           "behavior": "fluidDimension"
-        }
+        },
+        { "group": "z-index", "namespace": "z-index", "type": "number" }
+      ]
+    },
+    {
+      "file": "../tokens/opacity.yaml",
+      "mappings": [
+        { "group": "opacity", "namespace": "opacity", "type": "number" }
       ]
     },
     {

@@ -1,36 +1,21 @@
+# Avenue effect primitives
+# px throughout. Effects should not scale with font size.
+# Shadow layers are listed top to bottom: the first layer paints on top.
+# Shadow color: neutral-light.950. Top highlight: neutral-light.50. Light mode only.
+
 elevation:
-  lowest:
-    color: oklch(0% 0 0 / 8%)
-    offsetX: 0px
-    offsetY: 1px
-    blur: 2px
-    spread: 0px
-  low:
-    color: oklch(0% 0 0 / 10%)
-    offsetX: 0px
-    offsetY: 2px
-    blur: 4px
-    spread: 0px
-  medium:
-    - color: oklch(0% 0 0 / 8%)
-      offsetX: 0px
-      offsetY: 1px
-      blur: 2px
-      spread: 0px
-    - color: oklch(0% 0 0 / 12%)
-      offsetX: 0px
-      offsetY: 4px
-      blur: 12px
-      spread: 0px
-  high:
-    color: oklch(0% 0 0 / 14%)
-    offsetX: 0px
-    offsetY: 8px
-    blur: 24px
-    spread: 0px
-  highest:
-    color: oklch(0% 0 0 / 18%)
-    offsetX: 0px
-    offsetY: 16px
-    blur: 48px
-    spread: 0px
+  xs:
+    - { color: "{neutral-light.50}",  opacity: "{opacity.50}", offsetX: 0px, offsetY: -1px, blur: 0px,  spread: 0px }    # top highlight
+    - { color: "{neutral-light.950}", opacity: "{opacity.5}",  offsetX: 0px, offsetY: 0px,  blur: 0px,  spread: 1px }    # 1px ring
+    - { color: "{neutral-light.950}", opacity: "{opacity.5}",  offsetX: 0px, offsetY: 1px,  blur: 4px,  spread: 0px }
+  sm:
+    - { color: "{neutral-light.50}",  opacity: "{opacity.60}", offsetX: 0px, offsetY: -1px, blur: 0px,  spread: 0px }    # top highlight
+    - { color: "{neutral-light.950}", opacity: "{opacity.15}", offsetX: 0px, offsetY: 1px,  blur: 4px,  spread: 0px }
+  md:
+    - { color: "{neutral-light.950}", opacity: "{opacity.10}", offsetX: 0px, offsetY: 0px,  blur: 16px, spread: 0px }
+    - { color: "{neutral-light.950}", opacity: "{opacity.5}",  offsetX: 0px, offsetY: 2px,  blur: 8px,  spread: 0px }
+  lg:
+    - { color: "{neutral-light.950}", opacity: "{opacity.10}", offsetX: 0px, offsetY: 16px, blur: 16px, spread: -8px }
+    - { color: "{neutral-light.950}", opacity: "{opacity.5}",  offsetX: 0px, offsetY: 4px,  blur: 4px,  spread: -4px }
+  xl:
+    - { color: "{neutral-light.950}", opacity: "{opacity.40}", offsetX: 0px, offsetY: 16px, blur: 32px, spread: -8px }
