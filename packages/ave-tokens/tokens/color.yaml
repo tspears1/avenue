@@ -4,8 +4,10 @@
 # Dark ramps run dark → light: step 50 is the background end in both modes.
 
 # Base colors (mode-independent, outside the ramps)
-white: oklch(100% 0 0)  # FFFFFF
-black: oklch(0% 0 0)  # 000000
+# Grouped because every top-level key must be a group: the compiler rejects a bare value here.
+base:
+  white:  oklch(100% 0 0)   # FFFFFF
+  black:  oklch(0% 0 0)     # 000000
 
 neutral-light:
   "50":   oklch(99.2% 0.0011 78.3)     # FDFCFC
