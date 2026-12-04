@@ -82,6 +82,7 @@
     {
       "file": "../tokens/motion.yaml",
       "mappings": [
+				{ "group": "easing", "namespace": "easing", "type": "cubicBezier" },
         { "group": "duration", "namespace": "duration", "type": "duration" }
       ]
     }

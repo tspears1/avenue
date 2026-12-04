@@ -1,6 +1,44 @@
+# Avenue motion tokens
+#
+# Character: confident and decisive. Motion starts fast and settles firmly.
+# No bounce, no overshoot, no slow linear drifts.
+#
+# Primitive tokens: named by what they are (duration in ms, easing by curve).
+# Semantic tokens: named by job and pointing to primitives.
+#   CSS name = --ave-{group}-{name}, e.g. duration.expand → --ave-duration-expand
+#
+# Pairing: enter with easing.enter, leave with easing.exit one duration step shorter.
+# Reduced motion (prefers-reduced-motion): drop movement and scale, keep short
+# opacity fades at duration.state or less.
+
 duration:
-  instant: 0ms
-  fast: 150ms
-  normal: 300ms
-  slow: 500ms
-  sluggish: 1000ms
+  "0":    0ms
+  "100":  100ms
+  "150":  150ms
+  "200":  200ms
+  "300":  300ms
+  "400":  400ms
+  "600":  600ms
+
+  # Semantic tokens
+  instant:   "{duration.0}"     # no animation
+  feedback:  "{duration.100}"   # hover, press, focus
+  state:     "{duration.150}"   # toggles, checkboxes, color changes
+  reveal:    "{duration.200}"   # tooltips, popovers, dropdowns
+  expand:    "{duration.300}"   # accordions, menus, card expand
+  overlay:   "{duration.400}"   # modals, drawers
+  feature:   "{duration.600}"   # hero and large editorial reveals
+
+# CSS easing functions.
+easing:
+  linear:        linear                           # progress bars, looping fades only
+  out-quart:     cubic-bezier(0.25, 1, 0.5, 1)    # fast arrival, firm settle
+  out-expo:      cubic-bezier(0.16, 1, 0.3, 1)    # sharper arrival, long settle
+  in-quart:      cubic-bezier(0.5, 0, 0.75, 0)    # quick, clean departure
+  in-out-quart:  cubic-bezier(0.76, 0, 0.24, 1)   # deliberate move between two points
+
+  # Semantic tokens
+  standard:    "{easing.in-out-quart}"   # anything moving or resizing on screen
+  enter:       "{easing.out-quart}"      # elements appearing
+  exit:        "{easing.in-quart}"       # elements leaving
+  emphasized:  "{easing.out-expo}"       # hero and feature moments, with duration.feature
