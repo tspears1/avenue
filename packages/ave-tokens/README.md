@@ -6,14 +6,15 @@ Avenue's designer-owned token source and platform build pipeline.
 
 Designers edit the YAML files in `tokens/`:
 
-- `settings.yaml` — root sizing and fluid breakpoint defaults
-- `ratio.yaml` — aspect ratios
 - `color.yaml` — color palettes
-- `typography.yaml` — font sizes, weights, families, line heights, and tracking
 - `dimensions.yaml` — borders, radii, sizes, icons, controls, and spacing
-- `layout.yaml` — breakpoints, containers, z-index, and layout spacing
 - `effects.yaml` — elevation and shadows
+- `layout.yaml` — breakpoints, containers, z-index, and layout spacing
 - `motion.yaml` — durations
+- `opacity.yaml` — opacity ramp
+- `ratio.yaml` — aspect ratios
+- `settings.yaml` — root sizing and fluid breakpoint defaults
+- `typography.yaml` — font sizes, weights, families, line heights, and tracking
 
 Do not edit `tokens.json` directly. It is the generated canonical token document consumed by platform transformers and records its build time as an ISO-8601 UTC `generatedAt` extension.
 
