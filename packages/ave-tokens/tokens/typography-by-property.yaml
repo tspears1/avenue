@@ -12,7 +12,8 @@
 # Lookup: a text style uses its own semantic token if one exists, otherwise its group's.
 # Groups: display-1/2 → display · heading-1–6 → heading · body-* → body · label-* → label
 #         eyebrow-* → eyebrow · button-* → button · blockquote, testimonial → quote
-# Fixed body styles (-fixed) use their fluid style's tokens for everything except size.
+# Fixed body styles (-fixed) use their fluid style's tokens, except size.
+# Where one of those tokens is fluid, the fixed style uses its max (desktop) value.
 
 font-family:
   hanken-grotesk:  ["Hanken Grotesk", system-ui, sans-serif]

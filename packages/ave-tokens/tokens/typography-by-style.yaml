@@ -1,14 +1,16 @@
 # Avenue typography tokens
 #
-# Primitives  — Raw values, named by what they are.
-# Semantic Text Styles — One block per style, holding everything that style needs.
-#               Each value points to a primitive, or to the size scale in dimensions.yaml (step × 4px).
+# Primitive tokens: raw values, named by what they are.
+#   font-family, font-weight, font-size (numbered by position), line-height, letter-spacing, line-length
+# Semantic tokens: named by job (heading-1, body-lg, label-sm) and pointing to primitives.
+# Text style: the set of semantic tokens that share a name. Here, each text style is one block.
 #
 # Value shapes: { min, max } = fluid (min = mobile 320px, max = desktop 1600px); a single value = fixed.
-# Anything a style doesn't list is 0 or none.
+# Spacing tokens point to the size scale in dimensions.yaml (step × 4px).
+# Anything a text style doesn't list is 0 or none.
 
 # ─────────────────────────────────────────────
-# Primitives
+# Primitive tokens
 # ─────────────────────────────────────────────
 
 font-family:
@@ -74,8 +76,9 @@ text-underline:
   offset: 0.15em
 
 # ─────────────────────────────────────────────
-# Semantic Text styles
+# Semantic tokens — one block per text style
 # ─────────────────────────────────────────────
+# CSS name = --ave-{property}-{style}, e.g. heading-1 › font-size → --ave-font-size-heading-1
 # Spacing between blocks: the gap between two elements is the previous element's
 # space-after, if it has one. Otherwise, the next element's space-before.
 # Labels, buttons, inputs and links have no space-before/after: their component owns it.
