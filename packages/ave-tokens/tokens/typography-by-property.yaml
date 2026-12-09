@@ -88,19 +88,19 @@ font-size:
   # Semantic tokens
   # min = mobile | max = desktop.
   # Display (fluid: mobile → desktop)
-  display-1:      { min: "{font-size.13}", max: "{font-size.15}" } # 48px → 68px
-  display-2:      { min: "{font-size.11}", max: "{font-size.14}" } # 40px → 56px
+  display-1:      { min: "{font-size.10}", max: "{font-size.15}" } # 36px → 68px
+  display-2:      { min: "{font-size.9}", max: "{font-size.14}" }  # 32px → 56px
 
   # Subtitle
   subtitle:       { min: "{font-size.4}", max: "{font-size.6}" }   # 18px → 22px
 
   # Headings
-  heading-1:      { min: "{font-size.10}", max: "{font-size.13}" } # 36px → 48px
-  heading-2:      { min: "{font-size.9}", max: "{font-size.11}" }  # 32px → 40px
-  heading-3:      { min: "{font-size.8}", max: "{font-size.9}" }   # 28px → 32px
-  heading-4:      { min: "{font-size.7}", max: "{font-size.8}" }   # 24px → 28px
-  heading-5:      { min: "{font-size.5}", max: "{font-size.7}" }   # 20px → 24px
-  heading-6:      { min: "{font-size.4}", max: "{font-size.5}" }   # 18px → 20px
+  heading-1:      { min: "{font-size.8}", max: "{font-size.13}" }  # 28px → 48px
+  heading-2:      { min: "{font-size.7}", max: "{font-size.11}" }  # 24px → 40px
+  heading-3:      { min: "{font-size.6}", max: "{font-size.9}" }   # 22px → 32px
+  heading-4:      { min: "{font-size.5}", max: "{font-size.8}" }   # 20px → 28px
+  heading-5:      { min: "{font-size.4}", max: "{font-size.7}" }   # 18px → 24px
+  heading-6:      { min: "{font-size.3}", max: "{font-size.5}" }   # 16px → 20px
 
   # Body — fluid
   body-lg:        { min: "{font-size.3}", max: "{font-size.5}" }   # 16px → 20px
@@ -145,8 +145,8 @@ font-size:
 # Ratios. The build snaps to the nearest 4px for Figma at each mode (mobile/desktop).
 line-height:
   tight:    1.1   # display
-  snug:     1.2   # H1, H2, H5, blockquote, label xl/sm
-  compact:  1.25  # H3, H4, H6, label lg, testimonial
+  snug:     1.2   # H1, H2, blockquote, label xl/sm
+  compact:  1.25  # H3, H4, H5, H6, label lg, testimonial
   normal:   1.4   # subtitle, caption, label md, body xs, attribution
   relaxed:  1.5   # body sm/md, code
   loose:    1.6   # body lg
@@ -160,7 +160,7 @@ line-height:
   heading-2:    "{line-height.snug}"
   heading-3:    "{line-height.compact}"
   heading-4:    "{line-height.compact}"
-  heading-5:    "{line-height.snug}"
+  heading-5:    "{line-height.compact}"
   heading-6:    "{line-height.compact}"
   body-lg:      "{line-height.loose}"
   body-md:      "{line-height.relaxed}"
