@@ -68,7 +68,11 @@ font-weight:
   code:           "{font-weight.regular}"
 
 font-size:
-  # Primitives — numbered by position in the ramp. Only sizes in use.
+  # Primitives — the sizes available to text styles, numbered by position.
+  # Not a modular scale: 2px steps from 12–24px, 4px steps from 24–48px
+  # (on the 4px grid), then display sizes. Each doubling takes six steps (~1.12 per step).
+  # Text styles pick from this ramp; hierarchy is set by the semantic tokens below.
+  # Only sizes in use are listed.
   "1":   0.75rem    # 12px
   "2":   0.875rem   # 14px
   "3":   1rem       # 16px
