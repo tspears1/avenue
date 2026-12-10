@@ -87,32 +87,28 @@ cobalt-dark:
   "900":  oklch(91.0% 0.058 254)       # CEE4FF
   "950":  oklch(95.5% 0.040 253)       # E6F1FF
 
-# Status — fixed one-off values, same in light and dark mode
-status:
-  default:
-    "100":  oklch(100.0% 0 0)            # FFFFFF
-    "200":  oklch(88.5% 0 0)             # D9D9D9
-    "300":  oklch(46.1% 0.0021 67.8)     # 595857
-  info:
-    "100":  oklch(96.3% 0.0203 224.3)    # E5F6FD
-    "200":  oklch(89.9% 0.0549 226.2)    # B8E6FA
-    "300":  oklch(65.7% 0.1282 238.2)    # 319BD6
-  warning:
-    "100":  oklch(97.2% 0.0220 74.1)     # FFF4E6
-    "200":  oklch(91.5% 0.0674 73.3)     # FFDDB2
-    "300":  oklch(69.9% 0.1659 50.3)     # ED7A2B
-  error:
-    "100":  oklch(95.9% 0.0174 17.5)     # FDEDED
-    "200":  oklch(84.4% 0.0708 18.7)     # F7BABA
-    "300":  oklch(61.6% 0.1700 22.7)     # D85153
-  success:
-    "100":  oklch(96.6% 0.0169 145.4)    # EDF7ED
-    "200":  oklch(89.9% 0.0497 145.1)    # CAE7CA
-    "300":  oklch(57.0% 0.1177 144.7)    # 468949
+# Alert colors — lightest to darkest.
+sky:
+  "100":  oklch(96.3% 0.0203 224.3)    # E5F6FD
+  "200":  oklch(89.9% 0.0549 226.2)    # B8E6FA
+  "300":  oklch(65.7% 0.1282 238.2)    # 319BD6
 
-# Campus alerts (university-wide emergency & advisory notices) — fixed one-off values
-campus-alert:
-  info-light:       "{status.info.100}"          # E5F6FD — same as status.info.100
-  info-dark:        oklch(47.8% 0.1474 254.3)    # 0B5CAD
-  emergency-light:  oklch(85.66% 0.1655 86.55)   # FFC72C
-  emergency-dark:   oklch(57.5% 0.1585 46.1)     # C15308
+green:
+  "100":  oklch(96.6% 0.0169 145.4)    # EDF7ED
+  "200":  oklch(89.9% 0.0497 145.1)    # CAE7CA
+  "300":  oklch(57.0% 0.1177 144.7)    # 468949
+
+orange:
+  "100":  oklch(97.2% 0.0220 74.1)     # FFF4E6
+  "200":  oklch(91.5% 0.0674 73.3)     # FFDDB2
+  "300":  oklch(69.9% 0.1659 50.3)     # ED7A2B
+  "400":  oklch(57.5% 0.1585 46.1)     # C15308
+  "500":  oklch(52.0% 0.1500 45)       # AB4400
+
+red:
+  "100":  oklch(95.9% 0.0174 17.5)     # FDEDED
+  "200":  oklch(84.4% 0.0708 18.7)     # F7BABA
+  "300":  oklch(61.6% 0.1700 22.7)     # D85153
+
+gold:
+  "100":  oklch(85.7% 0.1655 86.5)     # FFC72C

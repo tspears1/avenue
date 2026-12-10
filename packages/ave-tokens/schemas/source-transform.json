@@ -15,7 +15,18 @@
     {
       "file": "../tokens/color.yaml",
       "mappings": [
-        { "group": "color", "namespace": "color", "type": "color" }
+        { "group": "base", "namespace": "base", "type": "color" },
+        { "group": "neutral-light", "namespace": "neutral-light", "type": "color" },
+        { "group": "neutral-dark", "namespace": "neutral-dark", "type": "color" },
+        { "group": "scarlet-light", "namespace": "scarlet-light", "type": "color" },
+        { "group": "scarlet-dark", "namespace": "scarlet-dark", "type": "color" },
+        { "group": "cobalt-light", "namespace": "cobalt-light", "type": "color" },
+        { "group": "cobalt-dark", "namespace": "cobalt-dark", "type": "color" },
+        { "group": "sky", "namespace": "sky", "type": "color" },
+        { "group": "green", "namespace": "green", "type": "color" },
+        { "group": "orange", "namespace": "orange", "type": "color" },
+        { "group": "red", "namespace": "red", "type": "color" },
+        { "group": "gold", "namespace": "gold", "type": "color" }
       ]
     },
     {
