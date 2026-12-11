@@ -51,13 +51,14 @@ font-size:
   "15":  4.25rem    # 68px
 
 # Ratios. The build snaps size × ratio to the nearest 4px for Figma.
+# Numbered by position (lower = tighter), like the color ramps. Room to insert between steps (e.g. 350).
 line-height:
-  tight:    1.1
-  snug:     1.2
-  compact:  1.25
-  normal:   1.4
-  relaxed:  1.5
-  loose:    1.6
+  "100":  1.1
+  "200":  1.2
+  "300":  1.25
+  "400":  1.4
+  "500":  1.5
+  "600":  1.6
 
 # em, so tracking scales with the text's own size.
 # Tracking tightens as size grows; body text is never negative; uppercase gets positive tracking.
@@ -85,7 +86,7 @@ text-underline:
 # CSS name = --ave-{property}-{style}, e.g. heading-1 › font-size → --ave-font-size-heading-1
 # Spacing between blocks: the gap between two elements is the previous element's
 # space-after, if it has one. Otherwise, the next element's space-before.
-# Labels, buttons, inputs and links have no space-before/after: their component owns it.
+# Labels, buttons, inputs, links, menu links, meta, excerpts and tables have no space-before/after: their component owns it.
 
 text-style:
   # Display
@@ -93,7 +94,7 @@ text-style:
     font-family:            "{font-family.hanken-grotesk}"
     font-weight:            "{font-weight.extrabold}"
     font-size:              { min: "{font-size.10}", max: "{font-size.15}" }  # 36px → 68px
-    line-height:            "{line-height.tight}"
+    line-height:            "{line-height.100}"
     letter-spacing:         "{letter-spacing.tighter}"
     space-before:           { min: "{size.16}", max: "{size.24}" }            # 64px → 96px
     space-after:            { min: "{size.6}", max: "{size.8}" }              # 24px → 32px
@@ -101,7 +102,7 @@ text-style:
     font-family:            "{font-family.hanken-grotesk}"
     font-weight:            "{font-weight.extrabold}"
     font-size:              { min: "{font-size.9}", max: "{font-size.14}" }   # 32px → 56px
-    line-height:            "{line-height.tight}"
+    line-height:            "{line-height.100}"
     letter-spacing:         "{letter-spacing.tighter}"
     space-before:           { min: "{size.16}", max: "{size.24}" }            # 64px → 96px
     space-after:            { min: "{size.4}", max: "{size.6}" }              # 16px → 24px
@@ -111,7 +112,7 @@ text-style:
     font-family:            "{font-family.source-serif-4}"
     font-weight:            "{font-weight.medium}"
     font-size:              { min: "{font-size.4}", max: "{font-size.6}" }    # 18px → 22px
-    line-height:            "{line-height.normal}"
+    line-height:            "{line-height.400}"
     letter-spacing:         "{letter-spacing.normal}"
     paragraph-spacing:      "{size.4}"                                        # 16px
     space-before:           { min: "{size.3}", max: "{size.4}" }              # 12px → 16px
@@ -122,7 +123,7 @@ text-style:
     font-family:            "{font-family.hanken-grotesk}"
     font-weight:            "{font-weight.extrabold}"
     font-size:              { min: "{font-size.8}", max: "{font-size.13}" }   # 28px → 48px
-    line-height:            "{line-height.snug}"
+    line-height:            "{line-height.200}"
     letter-spacing:         "{letter-spacing.tight}"
     space-before:           { min: "{size.12}", max: "{size.20}" }            # 48px → 80px
     space-after:            { min: "{size.4}", max: "{size.6}" }              # 16px → 24px
@@ -130,7 +131,7 @@ text-style:
     font-family:            "{font-family.hanken-grotesk}"
     font-weight:            "{font-weight.extrabold}"
     font-size:              { min: "{font-size.7}", max: "{font-size.11}" }   # 24px → 40px
-    line-height:            "{line-height.snug}"
+    line-height:            "{line-height.200}"
     letter-spacing:         "{letter-spacing.tight}"
     space-before:           { min: "{size.12}", max: "{size.16}" }            # 48px → 64px
     space-after:            { min: "{size.3}", max: "{size.4}" }              # 12px → 16px
@@ -138,7 +139,7 @@ text-style:
     font-family:            "{font-family.hanken-grotesk}"
     font-weight:            "{font-weight.bold}"
     font-size:              { min: "{font-size.6}", max: "{font-size.9}" }    # 22px → 32px
-    line-height:            "{line-height.compact}"
+    line-height:            "{line-height.300}"
     letter-spacing:         "{letter-spacing.tight}"
     space-before:           { min: "{size.8}", max: "{size.12}" }             # 32px → 48px
     space-after:            { min: "{size.3}", max: "{size.4}" }              # 12px → 16px
@@ -146,7 +147,7 @@ text-style:
     font-family:            "{font-family.hanken-grotesk}"
     font-weight:            "{font-weight.bold}"
     font-size:              { min: "{font-size.5}", max: "{font-size.8}" }    # 20px → 28px
-    line-height:            "{line-height.compact}"
+    line-height:            "{line-height.300}"
     letter-spacing:         "{letter-spacing.tight}"
     space-before:           { min: "{size.8}", max: "{size.10}" }             # 32px → 40px
     space-after:            { min: "{size.2}", max: "{size.3}" }              # 8px → 12px
@@ -154,7 +155,7 @@ text-style:
     font-family:            "{font-family.hanken-grotesk}"
     font-weight:            "{font-weight.bold}"
     font-size:              { min: "{font-size.4}", max: "{font-size.7}" }    # 18px → 24px
-    line-height:            "{line-height.compact}"
+    line-height:            "{line-height.300}"
     letter-spacing:         "{letter-spacing.normal}"
     space-before:           { min: "{size.6}", max: "{size.8}" }              # 24px → 32px
     space-after:            "{size.2}"                                        # 8px
@@ -162,18 +163,18 @@ text-style:
     font-family:            "{font-family.hanken-grotesk}"
     font-weight:            "{font-weight.bold}"
     font-size:              { min: "{font-size.3}", max: "{font-size.5}" }    # 16px → 20px
-    line-height:            "{line-height.compact}"
+    line-height:            "{line-height.300}"
     letter-spacing:         "{letter-spacing.normal}"
     space-before:           { min: "{size.6}", max: "{size.8}" }              # 24px → 32px
     space-after:            "{size.2}"                                        # 8px
 
   # Body — fluid. Strong text uses font-weight-strong.
-  body-lg:   # matches body-md on mobile by design (16px floor)
+  body-lg:
     font-family:            "{font-family.source-sans-3}"
     font-weight:            "{font-weight.regular}"
     font-weight-strong:     "{font-weight.semibold}"
-    font-size:              { min: "{font-size.3}", max: "{font-size.5}" }  # 16px → 20px
-    line-height:            "{line-height.loose}"
+    font-size:              { min: "{font-size.4}", max: "{font-size.5}" }  # 18px → 20px
+    line-height:            "{line-height.600}"
     letter-spacing:         "{letter-spacing.normal}"
     paragraph-spacing:      { min: "{size.4}", max: "{size.6}" }            # 16px → 24px
     list-spacing:           "{size.2}"                                      # 8px
@@ -183,7 +184,7 @@ text-style:
     font-weight:            "{font-weight.regular}"
     font-weight-strong:     "{font-weight.semibold}"
     font-size:              { min: "{font-size.3}", max: "{font-size.4}" }  # 16px → 18px
-    line-height:            "{line-height.relaxed}"
+    line-height:            "{line-height.500}"
     letter-spacing:         "{letter-spacing.normal}"
     paragraph-spacing:      { min: "{size.4}", max: "{size.5}" }            # 16px → 20px
     list-spacing:           "{size.2}"                                      # 8px
@@ -193,7 +194,7 @@ text-style:
     font-weight:            "{font-weight.regular}"
     font-weight-strong:     "{font-weight.semibold}"
     font-size:              { min: "{font-size.2}", max: "{font-size.3}" }  # 14px → 16px
-    line-height:            "{line-height.relaxed}"
+    line-height:            "{line-height.500}"
     letter-spacing:         "{letter-spacing.normal}"
     paragraph-spacing:      { min: "{size.3}", max: "{size.4}" }            # 12px → 16px
     list-spacing:           "{size.2}"                                      # 8px
@@ -203,7 +204,7 @@ text-style:
     font-weight:            "{font-weight.regular}"
     font-weight-strong:     "{font-weight.semibold}"
     font-size:              "{font-size.2}"                                 # 14px
-    line-height:            "{line-height.normal}"
+    line-height:            "{line-height.400}"
     letter-spacing:         "{letter-spacing.wide}"
     paragraph-spacing:      "{size.3}"                                      # 12px
     list-spacing:           "{size.1}"                                      # 4px
@@ -215,7 +216,7 @@ text-style:
     font-weight:            "{font-weight.regular}"
     font-weight-strong:     "{font-weight.semibold}"
     font-size:              "{font-size.5}"                                 # 20px
-    line-height:            "{line-height.loose}"
+    line-height:            "{line-height.600}"
     letter-spacing:         "{letter-spacing.normal}"
     paragraph-spacing:      "{size.6}"                                      # 24px
     list-spacing:           "{size.2}"                                      # 8px
@@ -225,7 +226,7 @@ text-style:
     font-weight:            "{font-weight.regular}"
     font-weight-strong:     "{font-weight.semibold}"
     font-size:              "{font-size.4}"                                 # 18px
-    line-height:            "{line-height.relaxed}"
+    line-height:            "{line-height.500}"
     letter-spacing:         "{letter-spacing.normal}"
     paragraph-spacing:      "{size.5}"                                      # 20px
     list-spacing:           "{size.2}"                                      # 8px
@@ -235,7 +236,7 @@ text-style:
     font-weight:            "{font-weight.regular}"
     font-weight-strong:     "{font-weight.semibold}"
     font-size:              "{font-size.3}"                                 # 16px
-    line-height:            "{line-height.relaxed}"
+    line-height:            "{line-height.500}"
     letter-spacing:         "{letter-spacing.normal}"
     paragraph-spacing:      "{size.4}"                                      # 16px
     list-spacing:           "{size.2}"                                      # 8px
@@ -245,7 +246,7 @@ text-style:
     font-weight:            "{font-weight.regular}"
     font-weight-strong:     "{font-weight.semibold}"
     font-size:              "{font-size.2}"                                 # 14px
-    line-height:            "{line-height.normal}"
+    line-height:            "{line-height.400}"
     letter-spacing:         "{letter-spacing.wide}"
     paragraph-spacing:      "{size.3}"                                      # 12px
     list-spacing:           "{size.1}"                                      # 4px
@@ -257,36 +258,62 @@ text-style:
     font-weight:            "{font-weight.medium}"
     font-weight-strong:     "{font-weight.semibold}"
     font-size:              "{font-size.5}"                                 # 20px
-    line-height:            "{line-height.snug}"
+    line-height:            "{line-height.200}"
     letter-spacing:         "{letter-spacing.normal}"
   label-lg:
     font-family:            "{font-family.hanken-grotesk}"
     font-weight:            "{font-weight.medium}"
     font-weight-strong:     "{font-weight.semibold}"
     font-size:              "{font-size.3}"                                 # 16px
-    line-height:            "{line-height.compact}"
+    line-height:            "{line-height.300}"
     letter-spacing:         "{letter-spacing.normal}"
   label-md:
     font-family:            "{font-family.hanken-grotesk}"
     font-weight:            "{font-weight.medium}"
     font-weight-strong:     "{font-weight.semibold}"
     font-size:              "{font-size.2}"                                 # 14px
-    line-height:            "{line-height.normal}"
+    line-height:            "{line-height.400}"
     letter-spacing:         "{letter-spacing.normal}"
   label-sm:
     font-family:            "{font-family.hanken-grotesk}"
     font-weight:            "{font-weight.medium}"
     font-weight-strong:     "{font-weight.semibold}"
     font-size:              "{font-size.1}"                                 # 12px
-    line-height:            "{line-height.snug}"
+    line-height:            "{line-height.200}"
+    letter-spacing:         "{letter-spacing.wide}"
+
+  # Menu links. Strong text uses font-weight-strong.
+  menu-link:
+    font-family:            "{font-family.hanken-grotesk}"
+    font-weight:            "{font-weight.regular}"
+    font-weight-strong:     "{font-weight.semibold}"
+    font-size:              "{font-size.4}"                                 # 18px
+    line-height:            "{line-height.300}"
+    letter-spacing:         "{letter-spacing.normal}"
+
+  # Meta. Strong text uses font-weight-strong.
+  meta:
+    font-family:            "{font-family.source-sans-3}"
+    font-weight:            "{font-weight.regular}"
+    font-weight-strong:     "{font-weight.semibold}"
+    font-size:              "{font-size.2}"                                 # 14px
+    line-height:            "{line-height.400}"
     letter-spacing:         "{letter-spacing.wide}"
 
   # Eyebrows. Space before = the space before of the heading it introduces.
+  eyebrow-lg:
+    font-family:            "{font-family.hanken-grotesk}"
+    font-weight:            "{font-weight.semibold}"
+    font-size:              "{font-size.6}"                                 # 22px
+    line-height:            "{line-height.100}"
+    letter-spacing:         "{letter-spacing.wider}"
+    text-transform:         uppercase
+    space-after:            "{size.2}"                                      # 8px
   eyebrow-md:
     font-family:            "{font-family.hanken-grotesk}"
     font-weight:            "{font-weight.semibold}"
     font-size:              "{font-size.2}"                                 # 14px
-    line-height:            "{line-height.normal}"
+    line-height:            "{line-height.400}"
     letter-spacing:         "{letter-spacing.wider}"
     text-transform:         uppercase
     space-after:            "{size.2}"                                      # 8px
@@ -294,7 +321,7 @@ text-style:
     font-family:            "{font-family.hanken-grotesk}"
     font-weight:            "{font-weight.semibold}"
     font-size:              "{font-size.1}"                                 # 12px
-    line-height:            "{line-height.snug}"
+    line-height:            "{line-height.200}"
     letter-spacing:         "{letter-spacing.widest}"
     text-transform:         uppercase
     space-after:            "{size.2}"                                      # 8px
@@ -304,16 +331,36 @@ text-style:
     font-family:            "{font-family.hanken-grotesk}"
     font-weight:            "{font-weight.regular}"
     font-size:              "{font-size.2}"                                 # 14px
-    line-height:            "{line-height.normal}"
+    line-height:            "{line-height.400}"
     letter-spacing:         "{letter-spacing.normal}"
     space-before:           "{size.2}"                                      # 8px
+
+  # Excerpts
+  excerpt-sm:
+    font-family:            "{font-family.hanken-grotesk}"
+    font-weight:            "{font-weight.regular}"
+    font-size:              "{font-size.2}"                                 # 14px
+    line-height:            "{line-height.500}"
+    letter-spacing:         "{letter-spacing.normal}"
+  excerpt-md:
+    font-family:            "{font-family.hanken-grotesk}"
+    font-weight:            "{font-weight.regular}"
+    font-size:              "{font-size.3}"                                 # 16px
+    line-height:            "{line-height.500}"
+    letter-spacing:         "{letter-spacing.normal}"
+  excerpt-lg:
+    font-family:            "{font-family.hanken-grotesk}"
+    font-weight:            "{font-weight.regular}"
+    font-size:              "{font-size.4}"                                 # 18px
+    line-height:            "{line-height.500}"
+    letter-spacing:         "{letter-spacing.normal}"
 
   # Input — never below 16px (iOS zooms on focus)
   input:
     font-family:            "{font-family.hanken-grotesk}"
     font-weight:            "{font-weight.regular}"
     font-size:              "{font-size.3}"                                 # 16px
-    line-height:            "{line-height.relaxed}"
+    line-height:            "{line-height.500}"
     letter-spacing:         "{letter-spacing.normal}"
 
   # Buttons — every size has a 24px line, matching the md icon frame
@@ -321,19 +368,19 @@ text-style:
     font-family:            "{font-family.hanken-grotesk}"
     font-weight:            "{font-weight.semibold}"
     font-size:              "{font-size.5}"                                 # 20px
-    line-height:            "{line-height.snug}"
+    line-height:            "{line-height.200}"
     letter-spacing:         "{letter-spacing.normal}"
   button-md:
     font-family:            "{font-family.hanken-grotesk}"
     font-weight:            "{font-weight.semibold}"
     font-size:              "{font-size.4}"                                 # 18px
-    line-height:            "{line-height.compact}"
+    line-height:            "{line-height.300}"
     letter-spacing:         "{letter-spacing.normal}"
   button-sm:
     font-family:            "{font-family.hanken-grotesk}"
     font-weight:            "{font-weight.semibold}"
     font-size:              "{font-size.3}"                                 # 16px
-    line-height:            "{line-height.relaxed}"
+    line-height:            "{line-height.500}"
     letter-spacing:         "{letter-spacing.normal}"
 
   # Inline link — inherits size and line-height from the text around it
@@ -348,7 +395,7 @@ text-style:
     font-family:            "{font-family.source-serif-4}"
     font-weight:            "{font-weight.extrabold}"
     font-size:              "{font-size.12}"                                # 44px
-    line-height:            "{line-height.snug}"
+    line-height:            "{line-height.200}"
     letter-spacing:         "{letter-spacing.tight}"
     paragraph-spacing:      "{size.6}"                                      # 24px
     space-before:           { min: "{size.8}", max: "{size.12}" }           # 32px → 48px
@@ -357,7 +404,7 @@ text-style:
     font-family:            "{font-family.source-serif-4}"
     font-weight:            "{font-weight.extrabold}"
     font-size:              "{font-size.7}"                                 # 24px
-    line-height:            "{line-height.compact}"
+    line-height:            "{line-height.300}"
     letter-spacing:         "{letter-spacing.normal}"
     paragraph-spacing:      "{size.4}"                                      # 16px
     space-before:           { min: "{size.8}", max: "{size.12}" }           # 32px → 48px
@@ -366,7 +413,7 @@ text-style:
     font-family:            "{font-family.hanken-grotesk}"
     font-weight:            "{font-weight.semibold}"
     font-size:              "{font-size.5}"                                 # 20px
-    line-height:            "{line-height.normal}"
+    line-height:            "{line-height.400}"
     letter-spacing:         "{letter-spacing.normal}"
     space-before:           { min: "{size.3}", max: "{size.4}" }            # 12px → 16px
 
@@ -375,6 +422,20 @@ text-style:
     font-family:            "{font-family.source-code-pro}"
     font-weight:            "{font-weight.regular}"
     font-size:              { min: "{font-size.3}", max: "{font-size.4}" }  # 16px → 18px
-    line-height:            "{line-height.relaxed}"
+    line-height:            "{line-height.500}"
     letter-spacing:         "{letter-spacing.normal}"
     space-before:           { min: "{size.4}", max: "{size.6}" }            # 16px → 24px
+
+  # Tables
+  table-head:
+    font-family:            "{font-family.hanken-grotesk}"
+    font-weight:            "{font-weight.semibold}"
+    font-size:              "{font-size.3}"                                 # 16px
+    line-height:            "{line-height.500}"
+    letter-spacing:         "{letter-spacing.normal}"
+  table-body:
+    font-family:            "{font-family.hanken-grotesk}"
+    font-weight:            "{font-weight.regular}"
+    font-size:              "{font-size.3}"                                 # 16px
+    line-height:            "{line-height.500}"
+    letter-spacing:         "{letter-spacing.normal}"

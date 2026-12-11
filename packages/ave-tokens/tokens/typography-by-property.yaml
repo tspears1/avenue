@@ -12,6 +12,7 @@
 # Lookup: a text style uses its own semantic token if one exists, otherwise its group's.
 # Groups: display-1/2 → display · heading-1–6 → heading · body-* → body · label-* → label
 #         eyebrow-* → eyebrow · button-* → button · blockquote, testimonial → quote
+#         excerpt-* → excerpt · table-* → table
 # Fixed body styles (-fixed) use their fluid style's tokens, except size.
 # Where one of those tokens is fluid, the fixed style uses its max (desktop) value.
 
@@ -35,6 +36,10 @@ font-family:
   quote:        "{font-family.source-serif-4}"  # blockquote, testimonial
   attribution:  "{font-family.hanken-grotesk}"
   code:         "{font-family.source-code-pro}"
+  menu-link:    "{font-family.hanken-grotesk}"
+  meta:         "{font-family.source-sans-3}"
+  excerpt:      "{font-family.hanken-grotesk}"
+  table:        "{font-family.hanken-grotesk}"
 
 # Named by OpenType weight name.
 # Italic is a separate CSS property. The build combines weight + style for Figma ("Semibold Italic").
@@ -66,6 +71,13 @@ font-weight:
   quote:          "{font-weight.extrabold}"  # blockquote, testimonial
   attribution:    "{font-weight.semibold}"
   code:           "{font-weight.regular}"
+  menu-link:      "{font-weight.regular}"
+  menu-link-strong: "{font-weight.semibold}"
+  meta:           "{font-weight.regular}"
+  meta-strong:    "{font-weight.semibold}"
+  excerpt:        "{font-weight.regular}"
+  table-head:     "{font-weight.semibold}"
+  table-body:     "{font-weight.regular}"
 
 font-size:
   # Primitives — the sizes available to text styles, numbered by position.
@@ -107,7 +119,7 @@ font-size:
   heading-6:      { min: "{font-size.3}", max: "{font-size.5}" }   # 16px → 20px
 
   # Body — fluid
-  body-lg:        { min: "{font-size.3}", max: "{font-size.5}" }   # 16px → 20px
+  body-lg:        { min: "{font-size.4}", max: "{font-size.5}" }   # 18px → 20px
   body-md:        { min: "{font-size.3}", max: "{font-size.4}" }   # 16px → 18px
   body-sm:        { min: "{font-size.2}", max: "{font-size.3}" }   # 14px → 16px
   body-xs:        "{font-size.2}"   # 14px
@@ -135,6 +147,7 @@ font-size:
   code:           { min: "{font-size.3}", max: "{font-size.4}" }   # 16px → 18px
 
   # Eyebrows — fixed
+  eyebrow-lg:     "{font-size.6}"   # 22px
   eyebrow-md:     "{font-size.2}"   # 14px
   eyebrow-sm:     "{font-size.1}"   # 12px
 
@@ -146,13 +159,28 @@ font-size:
   button-md:      "{font-size.4}"   # 18px
   button-sm:      "{font-size.3}"   # 16px
 
+  # Menu links — fixed
+  menu-link:      "{font-size.4}"   # 18px
+
+  # Meta — fixed
+  meta:           "{font-size.2}"   # 14px
+
+  # Excerpts — fixed
+  excerpt-sm:     "{font-size.2}"   # 14px
+  excerpt-md:     "{font-size.3}"   # 16px
+  excerpt-lg:     "{font-size.4}"   # 18px
+
+  # Tables — fixed
+  table-head:     "{font-size.3}"   # 16px
+  table-body:     "{font-size.3}"   # 16px
+
 # Ratios. The build snaps to the nearest 4px for Figma at each mode (mobile/desktop).
 line-height:
-  tight:    1.1   # display
+  tight:    1.1   # display, eyebrow lg
   snug:     1.2   # H1, H2, blockquote, label xl/sm
-  compact:  1.25  # H3, H4, H5, H6, label lg, testimonial
-  normal:   1.4   # subtitle, caption, label md, body xs, attribution
-  relaxed:  1.5   # body sm/md, code
+  compact:  1.25  # H3–H6, label lg, testimonial, menu link
+  normal:   1.4   # subtitle, caption, label md, body xs, attribution, meta
+  relaxed:  1.5   # body sm/md, code, excerpts, tables
   loose:    1.6   # body lg
 
   # Semantic tokens
@@ -179,12 +207,74 @@ line-height:
   testimonial:  "{line-height.compact}"
   attribution:  "{line-height.normal}"
   code:         "{line-height.relaxed}"
+  eyebrow-lg:   "{line-height.tight}"
   eyebrow-md:   "{line-height.normal}"
   eyebrow-sm:   "{line-height.snug}"
   input:        "{line-height.relaxed}"
   button-lg:    "{line-height.snug}"      # 24px — matches the md icon frame
   button-md:    "{line-height.compact}"   # 24px
   button-sm:    "{line-height.relaxed}"   # 24px
+  menu-link:    "{line-height.compact}"   # 24px
+  meta:         "{line-height.normal}"
+  excerpt-sm:   "{line-height.relaxed}"
+  excerpt-md:   "{line-height.relaxed}"
+  excerpt-lg:   "{line-height.relaxed}"
+  table-head:   "{line-height.relaxed}"
+  table-body:   "{line-height.relaxed}"
+
+
+##########
+# NEW PROPOSAL
+##########
+
+# Ratios. The build snaps to the nearest 4px for Figma at each mode (mobile/desktop).
+# Numbered by position (lower = tighter), like the color ramps. Room to insert between steps (e.g. 350).
+# line-height:
+#   "100":  1.1    # display, eyebrow lg
+#   "200":  1.2    # H1, H2, blockquote, label xl/sm
+#   "300":  1.25   # H3–H6, label lg, testimonial, menu link
+#   "400":  1.4    # subtitle, caption, label md, body xs, attribution, meta
+#   "500":  1.5    # body sm/md, code, excerpts, tables
+#   "600":  1.6    # body lg
+
+#   # Semantic tokens
+#   # fixed body styles share their fluid style's line-height
+#   display-1:    "{line-height.100}"
+#   display-2:    "{line-height.100}"
+#   subtitle:     "{line-height.400}"
+#   heading-1:    "{line-height.200}"
+#   heading-2:    "{line-height.200}"
+#   heading-3:    "{line-height.300}"
+#   heading-4:    "{line-height.300}"
+#   heading-5:    "{line-height.300}"
+#   heading-6:    "{line-height.300}"
+#   body-lg:      "{line-height.600}"
+#   body-md:      "{line-height.500}"
+#   body-sm:      "{line-height.500}"
+#   body-xs:      "{line-height.400}"
+#   label-xl:     "{line-height.200}"
+#   label-lg:     "{line-height.300}"
+#   label-md:     "{line-height.400}"
+#   label-sm:     "{line-height.200}"
+#   caption:      "{line-height.400}"
+#   blockquote:   "{line-height.200}"
+#   testimonial:  "{line-height.300}"
+#   attribution:  "{line-height.400}"
+#   code:         "{line-height.500}"
+#   eyebrow-lg:   "{line-height.100}"
+#   eyebrow-md:   "{line-height.400}"
+#   eyebrow-sm:   "{line-height.200}"
+#   input:        "{line-height.500}"
+#   button-lg:    "{line-height.200}"   # 24px — matches the md icon frame
+#   button-md:    "{line-height.300}"   # 24px
+#   button-sm:    "{line-height.500}"   # 24px
+#   menu-link:    "{line-height.300}"   # 24px
+#   meta:         "{line-height.400}"
+#   excerpt-sm:   "{line-height.500}"
+#   excerpt-md:   "{line-height.500}"
+#   excerpt-lg:   "{line-height.500}"
+#   table-head:   "{line-height.500}"
+#   table-body:   "{line-height.500}"
 
 # Rules:
 # * em, so tracking scales with the text's own size
@@ -195,9 +285,9 @@ line-height:
 letter-spacing:
   tighter:  -0.02em   # display
   tight:    -0.01em   # H1–H4, blockquote
-  normal:   0em       # H5, H6, body, labels, subtitle, testimonial, attribution, buttons, links
-  wide:     0.01em    # small text: body xs, label sm
-  wider:    0.06em    # eyebrow md (uppercase)
+  normal:   0em       # H5, H6, body, labels, subtitle, testimonial, attribution, buttons, links, menu links, excerpts, tables
+  wide:     0.01em    # small text: body xs, label sm, meta
+  wider:    0.06em    # eyebrow lg + md (uppercase)
   widest:   0.08em    # eyebrow sm (uppercase)
 
   # Semantic tokens
@@ -214,6 +304,7 @@ letter-spacing:
   body-xs:      "{letter-spacing.wide}"
   label:        "{letter-spacing.normal}"   # label xl, lg, md
   label-sm:     "{letter-spacing.wide}"
+  eyebrow-lg:   "{letter-spacing.wider}"
   eyebrow-md:   "{letter-spacing.wider}"
   eyebrow-sm:   "{letter-spacing.widest}"
   caption:      "{letter-spacing.normal}"
@@ -224,6 +315,10 @@ letter-spacing:
   testimonial:  "{letter-spacing.normal}"
   attribution:  "{letter-spacing.normal}"
   code:         "{letter-spacing.normal}"
+  menu-link:    "{letter-spacing.normal}"
+  meta:         "{letter-spacing.wide}"
+  excerpt:      "{letter-spacing.normal}"
+  table:        "{letter-spacing.normal}"
 
 # Measure.
 # * ch scales with font size automatically.
@@ -238,7 +333,7 @@ text-underline:
 
 # Case is a style setting: type in sentence case, the style transforms it.
 text-transform:
-  eyebrow:      uppercase   # eyebrow md + sm
+  eyebrow:      uppercase   # eyebrow lg, md + sm
 
 # Space between paragraphs inside one text block. Spacing not listed is 0.
 paragraph-spacing:
@@ -257,7 +352,7 @@ list-spacing:
 
 # Space between blocks. The gap between two elements is the previous element's
 # space after if it has one. Otherwise, the next element's space before.
-# Labels, buttons, inputs and links have none: their component owns their spacing.
+# Labels, buttons, inputs, links, menu links, meta, excerpts and tables have none: their component owns their spacing.
 space-before:
   display-1:    { min: "{size.16}", max: "{size.24}" }  # 64px → 96px
   display-2:    { min: "{size.16}", max: "{size.24}" }  # 64px → 96px
@@ -288,5 +383,5 @@ space-after:
   heading-4:    { min: "{size.2}",  max: "{size.3}" }   # 8px → 12px
   heading-5:    "{size.2}"                              # 8px
   heading-6:    "{size.2}"                              # 8px
-  eyebrow:      "{size.2}"                              # 8px — eyebrow md and sm
+  eyebrow:      "{size.2}"                              # 8px — eyebrow lg, md and sm
   quote:        { min: "{size.8}",  max: "{size.12}" }  # 32px → 48px — moves below the attribution when there is one
