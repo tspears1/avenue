@@ -1,15 +1,114 @@
-color:
-  neutral:
-    "0": oklch(100% 0 0)
-    "50": oklch(98% 0.002 270)
-    "100": oklch(95% 0.003 270)
-    "200": oklch(89% 0.004 270)
-    "300": oklch(81% 0.005 270)
-    "400": oklch(70% 0.006 270)
-    "500": oklch(58% 0.007 270)
-    "600": oklch(48% 0.007 270)
-    "700": oklch(39% 0.006 270)
-    "800": oklch(30% 0.005 270)
-    "900": oklch(22% 0.004 270)
-    "950": oklch(14% 0.003 270)
-    "1000": oklch(0% 0 0)
+# Avenue color primitives
+
+# Source of truth: OKLCH. Hex comments are the closest sRGB match for Figma.
+# Dark ramps run dark → light: step 50 is the background end in both modes.
+
+# Base colors (mode-independent, outside the ramps)
+# Grouped because every top-level key must be a group: the compiler rejects a bare value here.
+base:
+  white:  oklch(100% 0 0)   # FFFFFF
+  black:  oklch(0% 0 0)     # 000000
+
+neutral-light:
+  "50":   oklch(99.2% 0.0011 17.2)       # FDFCFC
+  "100":  oklch(96.8% 0.0045 78.3)       # F6F4F1
+  "200":  oklch(93.2% 0.0075 80.7)       # EBE8E3
+  "300":  oklch(87.1% 0.0117 84.6)       # D8D4CC
+  "400":  oklch(76.9% 0.0114 76.6)       # B8B3AC
+  "500":  oklch(65.7% 0.0113 67.6)       # 96908A
+  "600":  oklch(54.0% 0.0091 73.7)       # 726E69
+  "700":  oklch(42.0% 0.0083 53.3)       # 514C49
+  "800":  oklch(29.6% 0.0057 56.2)       # 2F2C2A
+  "900":  oklch(21.9% 0.0050 67.6)       # 1C1A18
+  "950":  oklch(18.7% 0.0026 67.7)       # 141312
+
+neutral-dark:
+  "50":   oklch(18.7% 0.0026 67.7)       # 141312
+  "100":  oklch(21.9% 0.0050 67.6)       # 1C1A18
+  "200":  oklch(29.6% 0.0057 56.2)       # 2F2C2A
+  "300":  oklch(42.0% 0.0083 53.3)       # 514C49
+  "400":  oklch(54.0% 0.0091 73.7)       # 726E69
+  "500":  oklch(65.7% 0.0113 67.6)       # 96908A
+  "600":  oklch(76.9% 0.0114 76.6)       # B8B3AC
+  "700":  oklch(87.1% 0.0117 84.6)       # D8D4CC
+  "800":  oklch(93.2% 0.0075 80.7)       # EBE8E3
+  "900":  oklch(96.8% 0.0045 78.3)       # F6F4F1
+  "950":  oklch(99.2% 0.0011 17.2)       # FDFCFC
+
+scarlet-light:
+  "50":   oklch(96.5% 0.020 24)        # FFEFEE
+  "100":  oklch(91.0% 0.050 26)        # FFD6D1
+  "200":  oklch(84.0% 0.088 27)        # FFB5AC
+  "300":  oklch(74.0% 0.170 28)        # FF7F71
+  "400":  oklch(62.1% 0.246 28.4)      # F81819
+  "500":  oklch(53.1% 0.218 29.2)      # CC0000
+  "600":  oklch(46.0% 0.190 30)        # A70A00
+  "700":  oklch(39.0% 0.160 30)        # 850600
+  "800":  oklch(32.0% 0.130 30)        # 650300
+  "900":  oklch(25.5% 0.105 30)        # 480200
+  "950":  oklch(19.0% 0.085 30)        # 2E0100
+
+scarlet-dark:
+  "50":   oklch(23.0% 0.045 26)        # 2F1412
+  "100":  oklch(28.0% 0.085 27)        # 4A1310
+  "200":  oklch(34.5% 0.130 28)        # 6D0C0B
+  "300":  oklch(42.5% 0.175 29)        # 970001
+  "400":  oklch(50.5% 0.210 29)        # BF0002
+  "500":  oklch(53.1% 0.218 29.2)      # CC0000
+  "600":  oklch(62.0% 0.235 29)        # F3281F
+  "700":  oklch(71.0% 0.175 30)        # FB705C
+  "800":  oklch(78.5% 0.135 31)        # FF9987
+  "900":  oklch(85.5% 0.100 32)        # FFBDAF
+  "950":  oklch(91.5% 0.072 33)        # FFD9D0
+
+cobalt-light:
+  "50":   oklch(96.5% 0.018 245)         # EAF5FF
+  "100":  oklch(90.2% 0.045 255)         # CBE1FD
+  "200":  oklch(83.0% 0.076 256)         # A7CAF9
+  "300":  oklch(75.3% 0.105 257)         # 83B1F1
+  "400":  oklch(65.5% 0.137 258)         # 5991E3
+  "500":  oklch(54.8% 0.160 258)         # 2D6ECC
+  "600":  oklch(46.6% 0.152 260)         # 1F55AD
+  "700":  oklch(38.2% 0.131 261)         # 153E87
+  "800":  oklch(31.2% 0.105 261)         # 0F2D65
+  "900":  oklch(24.7% 0.079 263)         # 0B1E46
+  "950":  oklch(19.0% 0.057 263)         # 06122D
+
+cobalt-dark:
+  "50":   oklch(19.0% 0.057 263)         # 06122D
+  "100":  oklch(24.7% 0.079 263)         # 0B1E46
+  "200":  oklch(31.2% 0.105 261)         # 0F2D65
+  "300":  oklch(38.2% 0.131 261)         # 153E87
+  "400":  oklch(46.6% 0.152 260)         # 1F55AD
+  "500":  oklch(54.8% 0.160 258)         # 2D6ECC
+  "600":  oklch(65.5% 0.137 258)         # 5991E3
+  "700":  oklch(75.3% 0.105 257)         # 83B1F1
+  "800":  oklch(83.0% 0.076 256)         # A7CAF9
+  "900":  oklch(90.2% 0.045 255)         # CBE1FD
+  "950":  oklch(96.5% 0.018 245)         # EAF5FF
+
+# Alert colors — lightest to darkest.
+sky:
+  "100":  oklch(96.3% 0.0203 224.3)      # E5F6FD
+  "200":  oklch(89.9% 0.0549 226.2)      # B8E6FA
+  "300":  oklch(65.7% 0.1282 238.2)      # 319BD6
+
+green:
+  "100":  oklch(96.6% 0.0169 145.4)      # EDF7ED
+  "200":  oklch(89.9% 0.0497 145.1)      # CAE7CA
+  "300":  oklch(57.0% 0.1177 144.7)      # 468949
+
+orange:
+  "100":  oklch(97.2% 0.0220 74.1)       # FFF4E6
+  "200":  oklch(91.5% 0.0674 73.3)       # FFDDB2
+  "300":  oklch(69.9% 0.1659 50.3)       # ED7A2B
+  "400":  oklch(57.5% 0.1585 46.1)       # C15308
+  "500":  oklch(52.0% 0.1500 45)         # AB4400
+
+red:
+  "100":  oklch(95.9% 0.0174 17.5)       # FDEDED
+  "200":  oklch(84.4% 0.0708 18.7)       # F7BABA
+  "300":  oklch(61.6% 0.1700 22.7)       # D85153
+
+gold:
+  "100":  oklch(85.7% 0.1655 86.5)       # FFC72C
