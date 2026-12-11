@@ -51,8 +51,15 @@ border:
     2xl: 32px
     round: 9999px
 
-# Focus ring (outline). Figma can't render outline-offset; values are stored as number variables.
+# Focus ring (outline). Solid line, no blur or gradient.
+# Figma can't render outline-offset; values are stored as number variables.
+
+# REVIEW: focus is a semantic set (named by purpose) living in a file sorted by value type.
+# Its color (cobalt-light.500) isn't included yet. Decide:
+#   a) keep partials pure: focus color goes with the semantic colors, or
+#   b) keep the focus ring whole: add `color` here (needs a type override in source-transform).
 focus:
-  width: "{border.width.md}"   # 2px
   offset: 2px
-  offset-inset: -2px           # for components that clip an outside ring (cards, scroll areas)
+  offset-inset: -2px            # for components that clip an outside ring (cards, scroll areas)
+  radius: "{border.radius.sm}"  # 4px
+  width: "{border.width.md}"    # 2px

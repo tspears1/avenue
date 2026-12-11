@@ -36,11 +36,10 @@
     {
       "file": "../tokens/dimensions.yaml",
       "mappings": [
-        { "group": "border", "namespace": "border", "type": "dimension" },
-        { "group": "icon", "namespace": "icon", "type": "dimension" },
-        { "group": "control", "namespace": "control", "type": "dimension" },
         { "group": "size", "namespace": "size", "type": "dimension" },
-        { "group": "space", "namespace": "space", "type": "dimension" }
+        { "group": "icon", "namespace": "icon", "type": "dimension" },
+        { "group": "border", "namespace": "border", "type": "dimension" },
+        { "group": "focus", "namespace": "focus", "type": "dimension" }
       ]
     },
     {
@@ -48,29 +47,17 @@
       "mappings": [
         { "group": "breakpoint", "namespace": "breakpoint", "type": "dimension" },
         {
-          "group": "container",
-          "namespace": "container",
+          "group": "grid",
+          "namespace": "grid",
           "type": "dimension",
-          "behavior": {
-            "name": "responsiveDimension",
-            "strategy": "min",
-            "available": "100%"
-          },
           "overrides": [
-            {
-              "path": "full",
-              "type": "number",
-              "behavior": { "name": "percentage", "responsive": false }
-            }
+            { "path": "columns.xs", "type": "number" },
+            { "path": "columns.md", "type": "number" },
+            { "path": "columns.lg", "type": "number" }
           ]
         },
-        { "group": "zIndex", "namespace": "zIndex", "type": "number" },
-        {
-          "group": "layout",
-          "namespace": "layout",
-          "type": "dimension",
-          "behavior": "fluidDimension"
-        }
+        { "group": "layout", "namespace": "layout", "type": "dimension", "behavior": "fluidDimension" },
+        { "group": "z-index", "namespace": "z-index", "type": "number" }
       ]
     },
     {
