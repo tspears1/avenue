@@ -1,50 +1,65 @@
+# Avenue dimension primitives
+# size: step × 4px = value. Only steps in use are listed; gaps are intentional.
+# One shared ramp for space and size — intent (space vs size) is assigned at the semantic tier.
+
+size:
+  "0":  0rem        # 0px
+  "1":  0.25rem     # 4px
+  "2":  0.5rem      # 8px
+  "3":  0.75rem     # 12px
+  "4":  1rem        # 16px
+  "5":  1.25rem     # 20px
+  "6":  1.5rem      # 24px
+  "8":  2rem        # 32px
+  "10": 2.5rem      # 40px
+  "12": 3rem        # 48px
+  "16": 4rem        # 64px
+  "20": 5rem        # 80px
+  "24": 6rem        # 96px
+  "30": 7.5rem      # 120px
+  "32": 8rem        # 128px
+  "48": 12rem       # 192px
+
+# Icon sizes are the icon's FRAME (bounding box), not the glyph. The glyph scales inside the frame.
+# Frames match the line-height of adjacent text, so an icon never changes a line's height.
+icon:
+  size:
+    xs: 1rem        # 16px
+    sm: 1.25rem     # 20px
+    md: 1.5rem      # 24px
+    lg: 2rem        # 32px
+    xl: 3.5rem      # 56px
+  stroke:           # outline icon stroke widths
+    sm: 1px
+    md: 1.5px
+    lg: 2px
+
+# Border values are px — they should not scale with font size.
 border:
   width:
-    thin: 1px
-    normal: 2px
-    thick: 4px
+    xs: 1px
+    sm: 1.5px
+    md: 2px
+    lg: 3px
   radius:
     none: 0px
+    xs: 2px
     sm: 4px
     md: 8px
     lg: 16px
+    xl: 24px
+    2xl: 32px
     round: 9999px
 
-icon:
-  size:
-    xs: "{size.1}"
-    sm: "{size.2}"
-    md: "{size.3}"
-    lg: "{size.4}"
-    xl: "{size.5}"
+# Focus ring (outline). Solid line, no blur or gradient.
+# Figma can't render outline-offset; values are stored as number variables.
 
-control:
-  size:
-    sm: "{size.4}"
-    md: "{size.5}"
-    lg: "{size.6}"
-    xl: "{size.7}"
-
-size:
-  "0": 0.5rem
-  "1": 1rem
-  "2": 1.25rem
-  "3": 1.5rem
-  "4": 2rem
-  "5": 2.5rem
-  "6": 3rem
-  "7": 4rem
-  "8": 5rem
-  "9": 6rem
-  "10": 8rem
-  "11": 10rem
-  "12": 12rem
-
-space:
-  2xs: "{size.0}"
-  xs: "{size.1}"
-  sm: "{size.2}"
-  md: "{size.3}"
-  lg: "{size.4}"
-  xl: "{size.5}"
-  xxl: "{size.6}"
+# REVIEW: focus is a semantic set (named by purpose) living in a file sorted by value type.
+# Its color (cobalt-light.500) isn't included yet. Decide:
+#   a) keep partials pure: focus color goes with the semantic colors, or
+#   b) keep the focus ring whole: add `color` here (needs a type override in source-transform).
+focus:
+  offset: 2px
+  offset-inset: -2px            # for components that clip an outside ring (cards, scroll areas)
+  radius: "{border.radius.sm}"  # 4px
+  width: "{border.width.md}"    # 2px
