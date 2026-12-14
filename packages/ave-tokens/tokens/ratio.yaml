@@ -12,27 +12,18 @@ ratio:
   "4-3":   1.3333   # 4:3
   "3-2":   1.5      # 3:2
   "16-9":  1.7778   # 16:9
+  "21-9":  2.3333   # 21:9
   # Portrait
   "3-4":   0.75     # 3:4
   "2-3":   0.6667   # 2:3
   "9-16":  0.5625   # 9:16
 
-  # Semantic tokens
-  square:    "{ratio.1-1}"    # avatars, logos, thumbnails
-  standard:  "{ratio.4-3}"
-  photo:     "{ratio.3-2}"    # camera photos
-  wide:      "{ratio.16-9}"   # video, heroes, card media
-  portrait:  "{ratio.3-4}"
-  tall:      "{ratio.2-3}"
-  story:     "{ratio.9-16}"   # vertical video
-
-ratio:
-  square: 1
-  photo: 1.333
-  film: 1.5
-  widescreen: 1.778
-  ultrawide: 2.333
-  photo-y: 0.75
-  film-y: 0.667
-  widescreen-y: 0.5625
-  ultrawide-y: 0.4375
+  # Semantic tokens — named by the kind of content, never by component or shape
+  cinematic:       "{ratio.21-9}"   # non-video hero banners
+  headshot:        "{ratio.3-4}"    # profile and staff photos
+  photo-phone:     "{ratio.4-3}"    # phone photos (phones shoot 4:3 by default)
+  photo:           "{ratio.3-2}"    # camera photos, card media
+  photo-portrait:  "{ratio.2-3}"    # camera photos, portrait orientation
+  square:          "{ratio.1-1}"    # avatars, logos, thumbnails
+  video:           "{ratio.16-9}"   # video, video heroes
+  video-vertical:  "{ratio.9-16}"   # vertical video
