@@ -74,9 +74,20 @@
       ]
     },
     {
+      "file": "../tokens/opacity.yaml",
+      "mappings": [
+        { "group": "opacity", "namespace": "opacity", "type": "number" }
+      ]
+    },
+    {
       "file": "../tokens/effects.yaml",
       "mappings": [
-        { "group": "elevation", "namespace": "elevation", "type": "shadow" }
+        { "group": "elevation", "namespace": "elevation", "type": "shadow" },
+        { "group": "inset-shadow", "namespace": "inset-shadow", "type": "shadow" },
+        { "group": "drop-shadow", "namespace": "drop-shadow", "type": "shadow" },
+        { "group": "text-shadow", "namespace": "text-shadow", "type": "shadow" },
+        { "group": "blur", "namespace": "blur", "type": "dimension" },
+        { "group": "perspective", "namespace": "perspective", "type": "dimension" }
       ]
     },
     {

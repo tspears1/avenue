@@ -1,36 +1,207 @@
+# Avenue effect tokens
+# px throughout. Effects should not scale with font size.
+# Shadow color: neutral-light.950, with alpha from opacity.yaml. Shadows only darken,
+# so they work on any background. Light mode only.
+#
+# Each shadow is a list of layers. "- " starts a layer; the first layer paints on top.
+
+# Elevation (box-shadow): a soft ambient layer plus a tighter key layer.
+# Negative spread keeps the shadow under the element instead of around it.
+# In Figma, apply elevation to a layer with a fill, or the shadow wraps each child.
 elevation:
-  lowest:
-    color: oklch(0% 0 0 / 8%)
-    offsetX: 0px
-    offsetY: 1px
-    blur: 2px
-    spread: 0px
-  low:
-    color: oklch(0% 0 0 / 10%)
-    offsetX: 0px
-    offsetY: 2px
-    blur: 4px
-    spread: 0px
-  medium:
-    - color: oklch(0% 0 0 / 8%)
-      offsetX: 0px
-      offsetY: 1px
-      blur: 2px
-      spread: 0px
-    - color: oklch(0% 0 0 / 12%)
-      offsetX: 0px
-      offsetY: 4px
-      blur: 12px
-      spread: 0px
-  high:
-    color: oklch(0% 0 0 / 14%)
-    offsetX: 0px
-    offsetY: 8px
-    blur: 24px
-    spread: 0px
-  highest:
-    color: oklch(0% 0 0 / 18%)
-    offsetX: 0px
-    offsetY: 16px
-    blur: 48px
-    spread: 0px
+  xs:
+    - color:    "{color.neutral-light.950}"
+      opacity:  "{opacity.5}"
+      offsetX:  0px
+      offsetY:  1px
+      blur:     2px
+      spread:   0px
+  sm:
+    - color:    "{color.neutral-light.950}"
+      opacity:  "{opacity.10}"
+      offsetX:  0px
+      offsetY:  1px
+      blur:     3px
+      spread:   0px
+    - color:    "{color.neutral-light.950}"
+      opacity:  "{opacity.10}"
+      offsetX:  0px
+      offsetY:  1px
+      blur:     2px
+      spread:   -1px
+  md:
+    - color:    "{color.neutral-light.950}"
+      opacity:  "{opacity.10}"
+      offsetX:  0px
+      offsetY:  4px
+      blur:     6px
+      spread:   -1px
+    - color:    "{color.neutral-light.950}"
+      opacity:  "{opacity.10}"
+      offsetX:  0px
+      offsetY:  2px
+      blur:     4px
+      spread:   -2px
+  lg:
+    - color:    "{color.neutral-light.950}"
+      opacity:  "{opacity.10}"
+      offsetX:  0px
+      offsetY:  10px
+      blur:     15px
+      spread:   -3px
+    - color:    "{color.neutral-light.950}"
+      opacity:  "{opacity.10}"
+      offsetX:  0px
+      offsetY:  4px
+      blur:     6px
+      spread:   -4px
+  xl:
+    - color:    "{color.neutral-light.950}"
+      opacity:  "{opacity.10}"
+      offsetX:  0px
+      offsetY:  20px
+      blur:     25px
+      spread:   -5px
+    - color:    "{color.neutral-light.950}"
+      opacity:  "{opacity.10}"
+      offsetX:  0px
+      offsetY:  8px
+      blur:     10px
+      spread:   -6px
+  2xl:
+    - color:    "{color.neutral-light.950}"
+      opacity:  "{opacity.25}"
+      offsetX:  0px
+      offsetY:  25px
+      blur:     50px
+      spread:   -12px
+
+# Inset (box-shadow inset): pressed buttons, recessed inputs.
+inset-shadow:
+  xs:
+    - color:    "{color.neutral-light.950}"
+      opacity:  "{opacity.5}"
+      inset:    true
+      offsetX:  0px
+      offsetY:  1px
+      blur:     1px
+  sm:
+    - color:    "{color.neutral-light.950}"
+      opacity:  "{opacity.5}"
+      inset:    true
+      offsetX:  0px
+      offsetY:  2px
+      blur:     4px
+
+# Drop shadow (filter: drop-shadow): follows the outline of logos, icons and cut-out images.
+# No spread: CSS drop-shadow does not support it.
+drop-shadow:
+  xs:
+    - color:    "{color.neutral-light.950}"
+      opacity:  "{opacity.5}"
+      offsetX:  0px
+      offsetY:  1px
+      blur:     1px
+  sm:
+    - color:    "{color.neutral-light.950}"
+      opacity:  "{opacity.15}"
+      offsetX:  0px
+      offsetY:  1px
+      blur:     2px
+  md:
+    - color:    "{color.neutral-light.950}"
+      opacity:  "{opacity.10}"
+      offsetX:  0px
+      offsetY:  3px
+      blur:     3px
+  lg:
+    - color:    "{color.neutral-light.950}"
+      opacity:  "{opacity.15}"
+      offsetX:  0px
+      offsetY:  4px
+      blur:     4px
+  xl:
+    - color:    "{color.neutral-light.950}"
+      opacity:  "{opacity.10}"
+      offsetX:  0px
+      offsetY:  9px
+      blur:     7px
+  2xl:
+    - color:    "{color.neutral-light.950}"
+      opacity:  "{opacity.15}"
+      offsetX:  0px
+      offsetY:  25px
+      blur:     25px
+
+# Text shadow: keeps text readable over photos. No spread: CSS text-shadow does not support it.
+text-shadow:
+  xs:
+    - color:    "{color.neutral-light.950}"
+      opacity:  "{opacity.20}"
+      offsetX:  0px
+      offsetY:  1px
+      blur:     1px
+  sm:
+    - color:    "{color.neutral-light.950}"
+      opacity:  "{opacity.5}"
+      offsetX:  0px
+      offsetY:  1px
+      blur:     0px
+    - color:    "{color.neutral-light.950}"
+      opacity:  "{opacity.5}"
+      offsetX:  0px
+      offsetY:  1px
+      blur:     1px
+    - color:    "{color.neutral-light.950}"
+      opacity:  "{opacity.5}"
+      offsetX:  0px
+      offsetY:  2px
+      blur:     2px
+  md:
+    - color:    "{color.neutral-light.950}"
+      opacity:  "{opacity.10}"
+      offsetX:  0px
+      offsetY:  1px
+      blur:     1px
+    - color:    "{color.neutral-light.950}"
+      opacity:  "{opacity.10}"
+      offsetX:  0px
+      offsetY:  1px
+      blur:     2px
+    - color:    "{color.neutral-light.950}"
+      opacity:  "{opacity.10}"
+      offsetX:  0px
+      offsetY:  2px
+      blur:     4px
+  lg:
+    - color:    "{color.neutral-light.950}"
+      opacity:  "{opacity.10}"
+      offsetX:  0px
+      offsetY:  1px
+      blur:     2px
+    - color:    "{color.neutral-light.950}"
+      opacity:  "{opacity.10}"
+      offsetX:  0px
+      offsetY:  3px
+      blur:     2px
+    - color:    "{color.neutral-light.950}"
+      opacity:  "{opacity.10}"
+      offsetX:  0px
+      offsetY:  4px
+      blur:     8px
+
+# Blur (filter / backdrop-filter: blur): frosted headers, modal backdrops.
+blur:
+  xs:   4px
+  sm:   8px
+  md:   12px
+  lg:   16px
+  xl:   24px
+  2xl:  40px
+  3xl:  64px
+
+# Perspective: depth for 3D transforms. Lower = stronger effect.
+perspective:
+  near:    300px
+  normal:  500px
+  distant: 1200px
