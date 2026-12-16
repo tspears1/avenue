@@ -24,7 +24,7 @@
         { "group": "font-family", "namespace": "font-family", "type": "fontFamily" },
         { "group": "font-weight", "namespace": "font-weight", "type": "fontWeight" },
         { "group": "font-size", "namespace": "font-size", "type": "dimension", "behavior": "fluidDimension" },
-        { "group": "line-height", "namespace": "line-height", "type": "number" },
+        { "group": "line-height", "namespace": "line-height", "type": "dimension", "behavior": "fluidDimension" },
         { "group": "letter-spacing", "namespace": "letter-spacing", "type": "dimension" },
         { "group": "line-length", "namespace": "line-length", "type": "dimension" },
         { "group": "text-underline", "namespace": "text-underline", "type": "dimension" },
