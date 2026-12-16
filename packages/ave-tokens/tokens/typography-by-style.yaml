@@ -171,7 +171,7 @@ text-style:
   body-lg:
     font-family:            "{font-family.source-sans-3}"
     font-weight:            "{font-weight.regular}"
-    font-weight-strong:     "{font-weight.semibold}"
+    font-weight-strong:     "{font-weight.bold}"
     font-size:              { min: "{font-size.4}", max: "{font-size.5}" }  # 18px → 20px
     line-height:            "{line-height.loose}"
     letter-spacing:         "{letter-spacing.normal}"
@@ -181,7 +181,7 @@ text-style:
   body-md:
     font-family:            "{font-family.source-sans-3}"
     font-weight:            "{font-weight.regular}"
-    font-weight-strong:     "{font-weight.semibold}"
+    font-weight-strong:     "{font-weight.bold}"
     font-size:              { min: "{font-size.3}", max: "{font-size.4}" }  # 16px → 18px
     line-height:            "{line-height.relaxed}"
     letter-spacing:         "{letter-spacing.normal}"
@@ -191,7 +191,7 @@ text-style:
   body-sm:
     font-family:            "{font-family.source-sans-3}"
     font-weight:            "{font-weight.regular}"
-    font-weight-strong:     "{font-weight.semibold}"
+    font-weight-strong:     "{font-weight.bold}"
     font-size:              { min: "{font-size.2}", max: "{font-size.3}" }  # 14px → 16px
     line-height:            "{line-height.relaxed}"
     letter-spacing:         "{letter-spacing.normal}"
@@ -201,7 +201,7 @@ text-style:
   body-xs:
     font-family:            "{font-family.source-sans-3}"
     font-weight:            "{font-weight.regular}"
-    font-weight-strong:     "{font-weight.semibold}"
+    font-weight-strong:     "{font-weight.bold}"
     font-size:              "{font-size.2}"                                 # 14px
     line-height:            "{line-height.normal}"
     letter-spacing:         "{letter-spacing.wide}"
@@ -213,7 +213,7 @@ text-style:
   body-lg-fixed:
     font-family:            "{font-family.source-sans-3}"
     font-weight:            "{font-weight.regular}"
-    font-weight-strong:     "{font-weight.semibold}"
+    font-weight-strong:     "{font-weight.bold}"
     font-size:              "{font-size.5}"                                 # 20px
     line-height:            "{line-height.loose}"
     letter-spacing:         "{letter-spacing.normal}"
@@ -223,7 +223,7 @@ text-style:
   body-md-fixed:
     font-family:            "{font-family.source-sans-3}"
     font-weight:            "{font-weight.regular}"
-    font-weight-strong:     "{font-weight.semibold}"
+    font-weight-strong:     "{font-weight.bold}"
     font-size:              "{font-size.4}"                                 # 18px
     line-height:            "{line-height.relaxed}"
     letter-spacing:         "{letter-spacing.normal}"
@@ -233,7 +233,7 @@ text-style:
   body-sm-fixed:
     font-family:            "{font-family.source-sans-3}"
     font-weight:            "{font-weight.regular}"
-    font-weight-strong:     "{font-weight.semibold}"
+    font-weight-strong:     "{font-weight.bold}"
     font-size:              "{font-size.3}"                                 # 16px
     line-height:            "{line-height.relaxed}"
     letter-spacing:         "{letter-spacing.normal}"
@@ -243,7 +243,7 @@ text-style:
   body-xs-fixed:
     font-family:            "{font-family.source-sans-3}"
     font-weight:            "{font-weight.regular}"
-    font-weight-strong:     "{font-weight.semibold}"
+    font-weight-strong:     "{font-weight.bold}"
     font-size:              "{font-size.2}"                                 # 14px
     line-height:            "{line-height.normal}"
     letter-spacing:         "{letter-spacing.wide}"
