@@ -21,16 +21,18 @@
     {
       "file": "../tokens/typography.yaml",
       "mappings": [
-        {
-          "group": "fontSize",
-          "namespace": "fontSize",
-          "type": "dimension",
-          "behavior": "fluidDimension"
-        },
-        { "group": "fontWeight", "namespace": "fontWeight", "type": "fontWeight" },
-        { "group": "fontFamily", "namespace": "fontFamily", "type": "fontFamily" },
-        { "group": "lineHeight", "namespace": "lineHeight", "type": "number" },
-        { "group": "letterSpacing", "namespace": "letterSpacing", "type": "dimension" }
+        { "group": "font-family", "namespace": "font-family", "type": "fontFamily" },
+        { "group": "font-weight", "namespace": "font-weight", "type": "fontWeight" },
+        { "group": "font-size", "namespace": "font-size", "type": "dimension", "behavior": "fluidDimension" },
+        { "group": "line-height", "namespace": "line-height", "type": "number" },
+        { "group": "letter-spacing", "namespace": "letter-spacing", "type": "dimension" },
+        { "group": "line-length", "namespace": "line-length", "type": "dimension" },
+        { "group": "text-underline", "namespace": "text-underline", "type": "dimension" },
+        { "group": "text-transform", "namespace": "text-transform", "type": "string" },
+        { "group": "paragraph-spacing", "namespace": "paragraph-spacing", "type": "dimension", "behavior": "fluidDimension" },
+        { "group": "list-spacing", "namespace": "list-spacing", "type": "dimension" },
+        { "group": "space-before", "namespace": "space-before", "type": "dimension", "behavior": "fluidDimension" },
+        { "group": "space-after", "namespace": "space-after", "type": "dimension", "behavior": "fluidDimension" }
       ]
     },
     {
