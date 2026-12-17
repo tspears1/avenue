@@ -207,58 +207,53 @@ line-height:
   table-body:   "{line-height.relaxed}"
 
 
-##########
-# NEW PROPOSAL
-##########
-
-# Ratios. CSS and Figma both use font size × ratio, rounded to the nearest 4px (CSS: round()).
 # Numbered by position (lower = tighter), like the color ramps. Room to insert between steps (e.g. 350).
-# line-height:
-#   "100":  1.1    # display, eyebrow lg
-#   "200":  1.2    # H1, H2, blockquote, label xl/sm
-#   "300":  1.25   # H3–H6, label lg, testimonial, menu link
-#   "400":  1.4    # subtitle, caption, label md, body xs, attribution, meta
-#   "500":  1.5    # body sm/md, code, excerpts, tables
-#   "600":  1.6    # body lg
+line-height:
+  "100":  1.1    # display, eyebrow lg
+  "200":  1.2    # H1, H2, blockquote, label xl/sm
+  "300":  1.25   # H3–H6, label lg, testimonial, menu link
+  "400":  1.4    # subtitle, caption, label md, body xs, attribution, meta
+  "500":  1.5    # body sm/md, code, excerpts, tables
+  "600":  1.6    # body lg
 
-#   # Semantic tokens
-#   # fixed body styles share their fluid style's line-height
-#   display-1:    "{line-height.100}"
-#   display-2:    "{line-height.100}"
-#   subtitle:     "{line-height.400}"
-#   heading-1:    "{line-height.200}"
-#   heading-2:    "{line-height.200}"
-#   heading-3:    "{line-height.300}"
-#   heading-4:    "{line-height.300}"
-#   heading-5:    "{line-height.300}"
-#   heading-6:    "{line-height.300}"
-#   body-lg:      "{line-height.600}"
-#   body-md:      "{line-height.500}"
-#   body-sm:      "{line-height.500}"
-#   body-xs:      "{line-height.400}"
-#   label-xl:     "{line-height.200}"
-#   label-lg:     "{line-height.300}"
-#   label-md:     "{line-height.400}"
-#   label-sm:     "{line-height.200}"
-#   caption:      "{line-height.400}"
-#   blockquote:   "{line-height.200}"
-#   testimonial:  "{line-height.300}"
-#   attribution:  "{line-height.400}"
-#   code:         "{line-height.500}"
-#   eyebrow-lg:   "{line-height.100}"
-#   eyebrow-md:   "{line-height.400}"
-#   eyebrow-sm:   "{line-height.200}"
-#   input:        "{line-height.500}"
-#   button-lg:    "{line-height.200}"   # 24px — matches the md icon frame
-#   button-md:    "{line-height.300}"   # 24px
-#   button-sm:    "{line-height.500}"   # 24px
-#   menu-link:    "{line-height.300}"   # 24px
-#   meta:         "{line-height.400}"
-#   excerpt-sm:   "{line-height.500}"
-#   excerpt-md:   "{line-height.500}"
-#   excerpt-lg:   "{line-height.500}"
-#   table-head:   "{line-height.500}"
-#   table-body:   "{line-height.500}"
+  # Semantic tokens
+  # fixed body styles share their fluid style's line-height
+  display-1:    "{line-height.100}"
+  display-2:    "{line-height.100}"
+  subtitle:     "{line-height.400}"
+  heading-1:    "{line-height.200}"
+  heading-2:    "{line-height.200}"
+  heading-3:    "{line-height.300}"
+  heading-4:    "{line-height.300}"
+  heading-5:    "{line-height.300}"
+  heading-6:    "{line-height.300}"
+  body-lg:      "{line-height.600}"
+  body-md:      "{line-height.500}"
+  body-sm:      "{line-height.500}"
+  body-xs:      "{line-height.400}"
+  label-xl:     "{line-height.200}"
+  label-lg:     "{line-height.300}"
+  label-md:     "{line-height.400}"
+  label-sm:     "{line-height.200}"
+  caption:      "{line-height.400}"
+  blockquote:   "{line-height.200}"
+  testimonial:  "{line-height.300}"
+  attribution:  "{line-height.400}"
+  code:         "{line-height.500}"
+  eyebrow-lg:   "{line-height.100}"
+  eyebrow-md:   "{line-height.400}"
+  eyebrow-sm:   "{line-height.200}"
+  input:        "{line-height.500}"
+  button-lg:    "{line-height.200}"   # 24px — matches the md icon frame
+  button-md:    "{line-height.300}"   # 24px
+  button-sm:    "{line-height.500}"   # 24px
+  menu-link:    "{line-height.300}"   # 24px
+  meta:         "{line-height.400}"
+  excerpt-sm:   "{line-height.500}"
+  excerpt-md:   "{line-height.500}"
+  excerpt-lg:   "{line-height.500}"
+  table-head:   "{line-height.500}"
+  table-body:   "{line-height.500}"
 
 letter-spacing:
   tighter:  -0.02em
